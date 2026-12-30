@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="456" viewBox="0 0 1200 456" role="img" aria-label="Skylet Heterogeneous On-Device Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5FBF9"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F0F8FF"/>
+    </linearGradient>
+    <linearGradient id="gpuCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#F7FEFB"/>
+    </linearGradient>
+    <linearGradient id="cpuCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFF8FF"/>
+      <stop offset="100%" stop-color="#F8FCFF"/>
+    </linearGradient>
+    <linearGradient id="emBadge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="skBadge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <pattern id="archGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94A3B8" opacity="0.22"/>
+    </pattern>
+    <filter id="softShadow" x="-5%" y="-6%" width="110%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.055"/>
+    </filter>
+    <marker id="mEm" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="mSk" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0284C7"/>
+    </marker>
+    <marker id="mAm" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+  <style>
+    .flow-em { stroke-dasharray: 10 180; animation: archFlow 3.2s linear infinite; }
+    .flow-sk { stroke-dasharray: 10 180; animation: archFlow 3.2s linear infinite; animation-delay: -1.6s; }
+    @keyframes archFlow { from { stroke-dashoffset: 24; } to { stroke-dashoffset: -166; } }
+  </style>
+
+  <rect width="1200" height="456" rx="24" fill="url(#archBg)" stroke="#D5E5F2" stroke-width="1.5"/>
+  <rect x="250" y="16" width="700" height="424" fill="url(#archGrid)"/>
+
+  <!-- Header -->
+  <text x="36" y="42" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="800" fill="#0F172A" letter-spacing="-0.4">Skylet Heterogeneous On-Device Architecture</text>
+  <rect x="936" y="20" width="228" height="30" rx="15" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+  <circle cx="954" cy="35" r="4.5" fill="#059669"/>
+  <text x="967" y="39.5" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#065F46">35B Model on &#8804; 8 GB PC</text>
+
+  <!-- ================= LEFT STAGE: LIVE STREAM INPUT ================= -->
+  <g transform="translate(34, 88)" filter="url(#softShadow)">
+    <rect width="208" height="306" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="18" y="18" width="172" height="28" rx="9" fill="#F1F5F9"/>
+    <text x="104" y="36.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#334155">FULL-DUPLEX INPUT</text>
+
+    <!-- Screen Tile Gate Block -->
+    <rect x="18" y="64" width="172" height="104" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+    <!-- Mini 3x2 Tile Grid Icon -->
+    <g transform="translate(34, 80)">
+      <rect x="0" y="0" width="14" height="10" rx="2" fill="#E2E8F0"/>
+      <rect x="17" y="0" width="14" height="10" rx="2" fill="#10B981"/>
+      <rect x="34" y="0" width="14" height="10" rx="2" fill="#E2E8F0"/>
+      <rect x="0" y="13" width="14" height="10" rx="2" fill="#E2E8F0"/>
+      <rect x="17" y="13" width="14" height="10" rx="2" fill="#E2E8F0"/>
+      <rect x="34" y="13" width="14" height="10" rx="2" fill="#10B981"/>
+    </g>
+    <text x="94" y="96" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">32&#215;32 Diff</text>
+    <text x="32" y="128" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#0F172A">Screen Stream</text>
+    <text x="32" y="149" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#64748B">Skips static frames</text>
+
+    <!-- Live Voice Block -->
+    <rect x="18" y="184" width="172" height="104" rx="14" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.3"/>
+    <!-- Mini Audio Waveform Icon -->
+    <g transform="translate(34, 202)" stroke="#059669" stroke-width="2.6" stroke-linecap="round">
+      <line x1="2" y1="10" x2="2" y2="16"/>
+      <line x1="10" y1="4" x2="10" y2="22"/>
+      <line x1="18" y1="0" x2="18" y2="26"/>
+      <line x1="26" y1="6" x2="26" y2="20"/>
+      <line x1="34" y1="9" x2="34" y2="17"/>
+    </g>
+    <text x="84" y="219" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#047857">&lt; 32 ms VAD</text>
+    <text x="32" y="250" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#064E3B">Voice Barge-In</text>
+    <text x="32" y="271" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#047857">Local streaming ASR</text>
+  </g>
+
+  <!-- Connector: Left Input -> GPU Dense Backbone -->
+  <path d="M 246 160 H 294" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" marker-end="url(#mEm)"/>
+  <path d="M 246 160 H 290" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" class="flow-em"/>
+
+  <!-- ================= CENTER TOP: 8 GB GPU DENSE BACKBONE ================= -->
+  <g transform="translate(304, 68)" filter="url(#softShadow)">
+    <rect width="592" height="148" rx="20" fill="url(#gpuCard)" stroke="#10B981" stroke-width="2"/>
+    <rect x="20" y="16" width="212" height="28" rx="14" fill="url(#emBadge)"/>
+    <text x="126" y="34.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">GPU &#183; &#8804; 8 GB VRAM</text>
+    <text x="246" y="35" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#064E3B">100% Active Dense Backbone</text>
+    <text x="572" y="35" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#059669">FP8 / Marlin</text>
+
+    <!-- 3 Internal GPU Modules -->
+    <rect x="20" y="58" width="166" height="72" rx="13" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <text x="103" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">Vision Encoder</text>
+    <text x="103" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#059669">27-Layer ViT</text>
+
+    <line x1="190" y1="94" x2="206" y2="94" stroke="#059669" stroke-width="2" marker-end="url(#mEm)"/>
+
+    <rect x="214" y="58" width="174" height="72" rx="13" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.4"/>
+    <text x="301" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">Dense Attention</text>
+    <text x="301" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#059669">40L + Prefix KV</text>
+
+    <line x1="392" y1="94" x2="408" y2="94" stroke="#059669" stroke-width="2" marker-end="url(#mEm)"/>
+
+    <rect x="416" y="58" width="156" height="72" rx="13" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="1.6"/>
+    <text x="494" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#065F46">MTP &amp; Hot Cache</text>
+    <text x="494" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#059669">Multi-Token Draft</text>
+  </g>
+
+  <!-- ================= CENTER BRIDGE: ZERO-COPY UVA BUS ================= -->
+  <!-- Downward route arrow (GPU -> CPU) -->
+  <line x1="454" y1="220" x2="454" y2="266" stroke="#0284C7" stroke-width="2.6" stroke-linecap="round" marker-end="url(#mSk)"/>
+  <line x1="454" y1="220" x2="454" y2="262" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" class="flow-sk"/>
+
+  <!-- Upward return arrow (CPU -> GPU) -->
+  <line x1="746" y1="272" x2="746" y2="226" stroke="#059669" stroke-width="2.6" stroke-linecap="round" marker-end="url(#mEm)"/>
+  <line x1="746" y1="272" x2="746" y2="230" stroke="#34D399" stroke-width="5" stroke-linecap="round" class="flow-em"/>
+
+  <!-- Center Zero-Copy Bus Pill -->
+  <rect x="476" y="230" width="248" height="32" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" filter="url(#softShadow)"/>
+  <text x="600" y="250.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0369A1">Zero-Copy UVA &#183; CUDA Graphs</text>
+
+  <!-- ================= CENTER BOTTOM: HOST CPU & DRAM ENGINE ================= -->
+  <g transform="translate(304, 276)" filter="url(#softShadow)">
+    <rect width="592" height="148" rx="20" fill="url(#cpuCard)" stroke="#0284C7" stroke-width="2"/>
+    <rect x="20" y="16" width="212" height="28" rx="14" fill="url(#skBadge)"/>
+    <text x="126" y="34.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">CPU &amp; DRAM &#183; &#8804; 64 GB</text>
+    <text x="246" y="35" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#0C4A6E">Sparse Capacity &amp; Lookup</text>
+    <text x="572" y="35" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0284C7">5-ISA Binary</text>
+
+    <!-- 3 Internal CPU/DRAM Modules -->
+    <rect x="20" y="58" width="176" height="72" rx="13" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <text x="108" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">Sparse Routed MoE</text>
+    <text x="108" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0284C7">3.1% Active (INT4)</text>
+
+    <line x1="200" y1="94" x2="216" y2="94" stroke="#0284C7" stroke-width="2" marker-end="url(#mSk)"/>
+
+    <rect x="224" y="58" width="176" height="72" rx="13" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <text x="312" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">Expert-Union Batch</text>
+    <text x="312" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0284C7">1 DRAM Sweep</text>
+
+    <rect x="416" y="58" width="156" height="72" rx="13" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="494" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0F172A">PLE Lookup Table</text>
+    <text x="494" y="109" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#475569">O(1) &#183; Zero FLOP</text>
+  </g>
+
+  <!-- Connector: GPU Dense Backbone -> Right Live Action -->
+  <path d="M 900 160 H 948" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" marker-end="url(#mEm)"/>
+  <path d="M 900 160 H 944" fill="none" stroke="#34D399" stroke-width="5" stroke-linecap="round" class="flow-em"/>
+
+  <!-- Preemption Fast-Abort Line (Voice Input -> Action Queue) -->
+  <path d="M 246 334 H 280 V 438 H 1062 V 402" fill="none" stroke="#EA580C" stroke-width="2" stroke-dasharray="5 5" stroke-linejoin="round" marker-end="url(#mAm)"/>
+  <rect x="524" y="427" width="172" height="20" rx="10" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1"/>
+  <text x="610" y="440.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.2" font-weight="700" fill="#C2410C">Instant Preempt (&lt; 32 ms)</text>
+
+  <!-- ================= RIGHT STAGE: LIVE DESKTOP ACTION ================= -->
+  <g transform="translate(958, 88)" filter="url(#softShadow)">
+    <rect width="208" height="306" rx="20" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.6"/>
+    <rect x="18" y="18" width="172" height="28" rx="9" fill="#ECFDF5"/>
+    <text x="104" y="36.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#059669">REAL-TIME ACTION</text>
+
+    <!-- Streaming RIL Cursor Card -->
+    <rect x="18" y="64" width="172" height="104" rx="14" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.3"/>
+    <circle cx="48" cy="92" r="11" fill="#10B981" opacity="0.22"/>
+    <circle cx="48" cy="92" r="5" fill="#059669"/>
+    <text x="70" y="96" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">click! x,y</text>
+    <text x="32" y="128" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#0F172A">Streaming RIL</text>
+    <text x="32" y="149" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#047857">14.3 ms / token</text>
+
+    <!-- Any-Time Preemption Card -->
+    <rect x="18" y="184" width="172" height="104" rx="14" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.3"/>
+    <rect x="32" y="198" width="84" height="22" rx="11" fill="#FFEDD5"/>
+    <text x="74" y="213" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#C2410C">cancel_act</text>
+    <text x="32" y="250" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#9A3412">Zero-Stale UI</text>
+    <text x="32" y="271" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#C2410C">Flushes old clicks</text>
+  </g>
+</svg>

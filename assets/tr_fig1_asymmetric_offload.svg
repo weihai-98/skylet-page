@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="384" viewBox="0 0 1040 384" role="img" aria-label="Pillar 1 Asymmetric Module-Aware Offloading">
+  <defs>
+    <filter id="s1" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="aEm1" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="aSk1" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0284C7"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="384" rx="22" fill="#F8FAFC" stroke="#DCE7F2" stroke-width="1.5"/>
+  <text x="34" y="40" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="800" fill="#0F172A" letter-spacing="-0.3">Split by Compute Density, Never by Layer Number</text>
+
+  <!-- LEFT CARD: 35B Model Modules & Per-Token Activity -->
+  <g transform="translate(32, 62)" filter="url(#s1)">
+    <rect width="434" height="294" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="24" y="34" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0F172A">Inside Qwen4-35B-A3B</text>
+    <text x="410" y="34" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#64748B">ACTIVE / TOKEN</text>
+
+    <!-- Module 1: Dense Vision & Attention -->
+    <rect x="20" y="52" width="394" height="68" rx="13" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5"/>
+    <text x="36" y="79" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#064E3B">Dense Vision &amp; Attention</text>
+    <text x="36" y="101" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#059669">27L ViT + 40L Attn + MTP (4.2 GB)</text>
+    <rect x="290" y="71" width="108" height="28" rx="14" fill="#059669"/>
+    <text x="344" y="89" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">100% Active</text>
+
+    <!-- Module 2: Sparse Routed MoE -->
+    <rect x="20" y="132" width="394" height="68" rx="13" fill="#EFF8FF" stroke="#93C5FD" stroke-width="1.4"/>
+    <text x="36" y="159" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#0C4A6E">Sparse Routed MoE</text>
+    <text x="36" y="181" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#0284C7">40L &#215; 256 Experts (15.9 GB INT4)</text>
+    <rect x="290" y="151" width="108" height="28" rx="14" fill="#0284C7"/>
+    <text x="344" y="169" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">3.1% Active</text>
+
+    <!-- Module 3: PLE Vocabulary Table -->
+    <rect x="20" y="212" width="394" height="64" rx="13" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="36" y="238" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="800" fill="#1E293B">PLE Vocabulary Table</text>
+    <text x="36" y="259" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#475569">20B Embedding Lookup (19.1 GB)</text>
+    <rect x="290" y="229" width="108" height="28" rx="14" fill="#475569"/>
+    <text x="344" y="247" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">0 FLOP &#183; O(1)</text>
+  </g>
+
+  <!-- CLEAN ROUTING ARROWS (Strict Clearance from Borders) -->
+  <!-- Dense -> GPU Card -->
+  <path d="M 472 148 H 542" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" marker-end="url(#aEm1)"/>
+  <!-- Sparse MoE -> Host Card -->
+  <path d="M 472 228 H 506 V 262 H 542" fill="none" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aSk1)"/>
+  <!-- PLE -> Host Card -->
+  <path d="M 472 306 H 542" fill="none" stroke="#0284C7" stroke-width="2.8" stroke-linecap="round" marker-end="url(#aSk1)"/>
+
+  <!-- RIGHT TOP CARD: 8 GB GPU -->
+  <g transform="translate(552, 62)" filter="url(#s1)">
+    <rect width="456" height="134" rx="18" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <rect x="20" y="18" width="184" height="26" rx="13" fill="#059669"/>
+    <text x="112" y="35" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">GPU &#183; 7.79 / 8.00 GB</text>
+    <text x="436" y="35" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="12" font-weight="800" fill="#059669">0.51s TTFT (10.6&#215;)</text>
+
+    <rect x="20" y="58" width="132" height="56" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="86" y="83" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">27L ViT</text>
+    <text x="86" y="102" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" fill="#059669">100% Resident</text>
+
+    <rect x="162" y="58" width="136" height="56" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="230" y="83" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">40L Attention</text>
+    <text x="230" y="102" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" fill="#059669">+ Prefix KV</text>
+
+    <rect x="308" y="58" width="128" height="56" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="372" y="83" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">MTP &amp; Cache</text>
+    <text x="372" y="102" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.5" fill="#059669">Hot Experts</text>
+  </g>
+
+  <!-- RIGHT BOTTOM CARD: HOST CPU & DRAM -->
+  <g transform="translate(552, 214)" filter="url(#s1)">
+    <rect width="456" height="142" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+    <rect x="20" y="18" width="198" height="26" rx="13" fill="#0284C7"/>
+    <text x="119" y="35" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">HOST CPU &amp; DRAM &#8804; 64 GB</text>
+    <text x="436" y="35" text-anchor="end" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="12" font-weight="800" fill="#0284C7">+10.22 pts Accuracy</text>
+
+    <rect x="20" y="60" width="202" height="62" rx="11" fill="#EFF8FF" stroke="#BAE6FD"/>
+    <text x="121" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#0C4A6E">INT4 Routed Experts</text>
+    <text x="121" y="107" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.8" fill="#0284C7">12.7 MB / layer touched</text>
+
+    <rect x="234" y="60" width="202" height="62" rx="11" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="335" y="87" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#1E293B">UVA / Page-Cache PLE</text>
+    <text x="335" y="107" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="10.8" fill="#475569">Zero-copy index read</text>
+  </g>
+</svg>

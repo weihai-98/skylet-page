@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="392" viewBox="0 0 1040 392" role="img" aria-label="Pillar 4 Adaptive Multi-Hardware Execution Engine">
+  <defs>
+    <filter id="s4" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="aEm4" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="aSk4" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#0284C7"/>
+    </marker>
+    <marker id="aAm4" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="392" rx="22" fill="#F8FAFC" stroke="#DCE7F2" stroke-width="1.5"/>
+  <text x="34" y="38" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="800" fill="#0F172A" letter-spacing="-0.3">Automatic Runtime Hardware Discovery &amp; Single-Binary Dispatch</text>
+
+  <!-- Root Hardware Probe Node -->
+  <g filter="url(#s4)">
+    <rect x="364" y="56" width="312" height="44" rx="22" fill="#0F172A"/>
+    <circle cx="392" cy="78" r="5" fill="#10B981"/>
+    <text x="532" y="83" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#FFFFFF">Startup Capability Probe</text>
+  </g>
+
+  <!-- Clean Orthogonal Tree Branches with Accurate Arrowheads -->
+  <line x1="520" y1="100" x2="520" y2="122" stroke="#64748B" stroke-width="2.2"/>
+  <line x1="188" y1="122" x2="852" y2="122" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="188" y1="122" x2="188" y2="144" stroke="#059669" stroke-width="2.4" marker-end="url(#aEm4)"/>
+  <line x1="520" y1="122" x2="520" y2="144" stroke="#0284C7" stroke-width="2.4" marker-end="url(#aSk4)"/>
+  <line x1="852" y1="122" x2="852" y2="144" stroke="#EA580C" stroke-width="2.4" marker-end="url(#aAm4)"/>
+
+  <!-- BRANCH 1: GPU TENSOR CORE TRACK -->
+  <g transform="translate(32, 152)" filter="url(#s4)">
+    <rect width="312" height="214" rx="18" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="18" y="16" width="276" height="28" rx="9" fill="#ECFDF5"/>
+    <text x="156" y="34.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#059669">GPU TENSOR CORE TRACK</text>
+
+    <rect x="18" y="58" width="276" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="34" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" fill="#0F172A">RTX 30 Series (SM86)</text>
+    <text x="34" y="106" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#059669">W4A16 Marlin + BF16 KV</text>
+
+    <rect x="18" y="134" width="276" height="64" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="34" y="159" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" fill="#064E3B">RTX 40 / 50 &amp; Hopper</text>
+    <text x="34" y="182" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#047857">Native FP8 + Hot Cache</text>
+  </g>
+
+  <!-- BRANCH 2: 5-ISA SINGLE-BINARY CPU -->
+  <g transform="translate(364, 152)" filter="url(#s4)">
+    <rect width="312" height="214" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.8"/>
+    <rect x="18" y="16" width="276" height="28" rx="9" fill="#E0F2FE"/>
+    <text x="156" y="34.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#0369A1">5-ISA CPU BINARY (0 SIGILL)</text>
+
+    <!-- 5 Clean ISA Pills -->
+    <rect x="18" y="56" width="132" height="42" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="84" y="81.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#334155">AVX2 + FMA</text>
+
+    <rect x="162" y="56" width="132" height="42" rx="10" fill="#EFF8FF" stroke="#BAE6FD"/>
+    <text x="228" y="81.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0369A1">AVX-VNNI</text>
+
+    <rect x="18" y="106" width="132" height="42" rx="10" fill="#EFF8FF" stroke="#BAE6FD"/>
+    <text x="84" y="131.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0369A1">AVX-512 VNNI</text>
+
+    <rect x="162" y="106" width="132" height="42" rx="10" fill="#EFF8FF" stroke="#BAE6FD"/>
+    <text x="228" y="131.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#0369A1">AVX-512 BF16</text>
+
+    <rect x="18" y="156" width="276" height="42" rx="10" fill="#ECFDF5" stroke="#6EE7B7"/>
+    <text x="156" y="181.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="12" font-weight="800" fill="#047857">Intel AMX Tile Engine &#183; P-Core Pin</text>
+  </g>
+
+  <!-- BRANCH 3: HOST DRAM GUARD -->
+  <g transform="translate(696, 152)" filter="url(#s4)">
+    <rect width="312" height="214" rx="18" fill="#FFFFFF" stroke="#EA580C" stroke-width="1.8"/>
+    <rect x="18" y="16" width="276" height="28" rx="9" fill="#FFF7ED"/>
+    <text x="156" y="34.5" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="800" fill="#C2410C">HOST DRAM PROTECTION</text>
+
+    <rect x="18" y="58" width="276" height="64" rx="12" fill="#FFF7ED" stroke="#FED7AA"/>
+    <text x="34" y="83" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" fill="#9A3412">32 &#8211; 64 GB Desktop PC</text>
+    <text x="34" y="106" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#C2410C">OS Page-Cache On-Demand PLE</text>
+
+    <rect x="18" y="134" width="276" height="64" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <text x="34" y="159" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" fill="#0F172A">&gt; 64 GB Workstation</text>
+    <text x="34" y="182" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#475569">Full Resident UVA Pinned PLE</text>
+  </g>
+</svg>

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside Skylet: Building the Runtime for On-Device Personal Agents</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/skylet_mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --paper: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --body: #334155;
+      --muted: #64748B;
+      --emerald: #059669;
+      --emerald-dark: #065F46;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --sky: #0284C7;
+      --sky-soft: #F0F9FF;
+      --sky-border: #BAE6FD;
+      --amber: #EA580C;
+      --amber-soft: #FFF7ED;
+      --shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 380px at 50% -60px, rgba(2, 132, 199, 0.105), transparent 70%),
+        radial-gradient(ellipse 50% 320px at 85% 40px, rgba(13, 148, 136, 0.07), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--body);
+      line-height: 1.75;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87em;
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid #E2E8F0;
+    }
+
+    /* Live Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 80;
+      background: transparent;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0A296B, #0284C7, #059669);
+      transition: width 0.08s linear;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 1020px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+    }
+    .topbar-inner {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .topbar-logo {
+      width: 24px;
+      height: 24px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .back-link:hover { color: var(--emerald); }
+    .toc-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .toc-pills a {
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .toc-pills a:hover { color: var(--ink); background: #F1F5F9; }
+    .toc-pills a.active {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+    }
+    @media (max-width: 820px) {
+      .topbar {
+        padding: 0 12px;
+      }
+      .topbar-inner {
+        padding: 8px 14px;
+        gap: 10px;
+      }
+      .back-link span.showcase-word {
+        display: none;
+      }
+      .toc-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 4px;
+      }
+      .toc-pills::-webkit-scrollbar {
+        display: none;
+      }
+      .toc-pills a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 5px 10px;
+        font-size: 0.76rem;
+      }
+    }
+
+    .article-wrap {
+      max-width: 960px;
+      margin: 34px auto 64px;
+      padding: 0 24px;
+    }
+    .report-header {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 44px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .report-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .report-affil-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .report-affil-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.88;
+    }
+    .report-affil-logo {
+      height: 41px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+    .affil-vdivider {
+      width: 1.5px;
+      height: 32px;
+      background-color: #CBD5E1;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .report-affil-link { gap: 14px; }
+      .report-affil-logo { height: 29px; }
+      .affil-vdivider { height: 23px; }
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: #0369A1;
+      font-size: 0.77rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 0;
+    }
+    .report-header h1 {
+      font-size: clamp(1.85rem, 3.3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.18;
+      letter-spacing: -0.028em;
+      margin-bottom: 14px;
+    }
+    .report-subtitle {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.66;
+      margin-bottom: 22px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .report-subtitle strong {
+      color: var(--emerald-dark);
+      font-weight: 700;
+    }
+    .header-lead p {
+      font-size: 1.03rem;
+      color: var(--body);
+      line-height: 1.72;
+      margin-bottom: 14px;
+    }
+    .header-lead p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 38px 44px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+      scroll-margin-top: 84px;
+    }
+    @media (max-width: 640px) {
+      .report-header, .prose-card { padding: 26px 20px; }
+    }
+
+    .pillar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+    p { margin-bottom: 16px; }
+    p:last-child { margin-bottom: 0; }
+    ul { margin: 12px 0 18px 22px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--ink); font-weight: 700; }
+
+    .figure-box {
+      margin: 24px 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      transition: border-color 0.15s;
+    }
+    .figure-box:hover { border-color: var(--emerald-border); }
+    .figure-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+      cursor: zoom-in;
+    }
+    .figcaption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 10px 8px 4px;
+      line-height: 1.5;
+    }
+
+    .takeaway {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--emerald-soft);
+      border-left: 4px solid var(--emerald);
+      border-radius: 8px 12px 12px 8px;
+      font-size: 0.94rem;
+      color: #064E3B;
+    }
+    .pain-callout {
+      margin: 20px 0;
+      padding: 18px 22px;
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px 12px 12px 8px;
+      font-size: 0.96rem;
+      color: #7C2D12;
+    }
+
+    /* Lightbox Overlay */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding-top: 12px;
+    }
+    .footer-affil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      text-decoration: none;
+      margin-bottom: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .footer-affil:hover {
+      transform: translateY(-1px);
+      opacity: 0.88;
+    }
+    .footer-affil img {
+      height: 38px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+    footer a { color: var(--sky); text-decoration: none; font-weight: 700; }
+    footer a:hover { color: var(--emerald); }
+  </style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="back-link"><img src="./assets/skylet_mark.svg" alt="Skylet Logo" class="topbar-logo"><span>&larr; Skylet<span class="showcase-word"> Showcase</span></span></a>
+      <nav class="toc-pills" id="toc-nav">
+        <a href="#problem">The Gap</a>
+        <a href="#pillar1">1. Asymmetric Split</a>
+        <a href="#pillar2">2. UVA &amp; Graphs</a>
+        <a href="#pillar3">3. Expert-Union</a>
+        <a href="#pillar4">4. Adaptive Engine</a>
+        <a href="#pillar5">5. Visual Gating</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="article-wrap">
+    <header class="report-header">
+      <div class="report-brand-row">
+        <div class="kicker">Skylet &middot; Technical Report</div>
+        <a href="https://fact-lab.hkust.edu.hk/" target="_blank" rel="noopener noreferrer" class="report-affil-link" title="Visit HKUST JC STEM Lab of Future Advanced Computing Technologies">
+          <img src="./assets/hkust_logo.svg" alt="The Hong Kong University of Science and Technology" class="report-affil-logo">
+          <span class="affil-vdivider" aria-hidden="true"></span>
+          <img src="./assets/fact_lab_logo.svg" alt="JC STEM Lab of Future Advanced Computing Technologies" class="report-affil-logo">
+        </a>
+      </div>
+      <h1>Inside Skylet: Building the Runtime for On-Device Personal Agents</h1>
+      <p class="report-subtitle">
+        Real-time, full-duplex multimodal desktop control running locally within an <strong>8 GB GPU VRAM</strong> personal computer budget—with fluid GUI actions and any-time voice interruption.
+      </p>
+      <div class="header-lead">
+        <p>
+          We believe the future of personal AI should run on the devices people already own. Realizing this vision requires rethinking how agents execute under the resource constraints of consumer hardware.
+        </p>
+        <p>
+          Skylet is our effort to build an efficient runtime that makes increasingly capable personal agents accessible on everyday devices.
+        </p>
+        <p>
+          Our first milestone is real-time computer use. We demonstrate how a <strong>35B multimodal desktop agent can run in real time on a consumer PC with just 8 GB of VRAM</strong>.
+        </p>
+        <p>
+          In this technical report, we walk through the five system optimizations behind this milestone, explaining why conventional inference techniques fall short for interactive agents and how we exploit the complementary strengths of CPUs and GPUs to overcome these limitations.
+        </p>
+      </div>
+    </header>
+
+    <section class="prose-card" id="problem">
+      <h2>The Gap Between Personal Agents and Personal Computers</h2>
+      <p>
+        Personal agents promise to transform how we interact with our computers. Yet running a capable personal agent on a personal computer remains surprisingly difficult.
+      </p>
+      <p>
+        Imagine a Computer-Use Agent (CUA) that can read small text in VS Code, configure your Thunderbird email account, click moving targets, and respond when you interrupt it mid-task. Ideally, all of this should happen locally, without streaming screenshots of your private desktop to the cloud.
+      </p>
+      <p>
+        Now, what would it take to run such an agent on your own PC?
+      </p>
+      <p>
+        Take <code>Qwen4-35B-A3B</code> as an example. Its native FP8 weights alone occupy <strong>56 GB</strong>, and its memory footprint grows to approximately <strong>79 GB</strong> with the runtime KV cache on a 96 GB NVIDIA H20. Meanwhile, a typical consumer GPU like the RTX 3070 or RTX 4060 comes with just <strong>8 GB of VRAM</strong>.
+      </p>
+      <p>
+        Fortunately, your PC also has 32–64 GB of system memory. Why not put some of the model there?
+      </p>
+      <p>
+        That's exactly what conventional CPU–GPU offloading does. The catch is that it either leaves the CPU to process entire layers or moves gigabytes of weights across PCIe at every step. In our experiments, the agent spends <strong>5.5–13.3 seconds</strong> processing a single screenshot (~1,000 visual tokens) before generating its first token, followed by another ~51 ms for each subsequent token.
+      </p>
+      <p>
+        A few seconds of waiting might be acceptable when chatting with an LLM. But your desktop doesn't wait for the agent to finish thinking. By the time it clicks, the button may already be gone.
+      </p>
+      <p>
+        <strong>So how do we make a personal agent keep up with a changing screen on the hardware we already own?</strong>
+      </p>
+      <p>
+        This is where <strong>Skylet</strong> comes in. We took a closer look at how different parts of agent inference use the underlying hardware and found opportunities to put both the GPU's Tensor Cores and the CPU's memory bandwidth to better use.
+      </p>
+      <p>
+        Here are the <strong>five system optimizations</strong> that made it possible.
+      </p>
+
+      <div class="figure-box">
+        <img src="./assets/arch_pipeline_v2.svg" alt="Skylet Heterogeneous On-Device Execution Architecture" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>System Overview.</strong> End-to-end heterogeneous execution trace on <code>Qwen4-35B-A3B</code>: live <code>1280&times;720</code> desktop frames and <code>16 kHz</code> voice streams flow through an 8 GB GPU compute-dense backbone coupled via zero-copy UVA cachelines to a 64 GB host CPU/DRAM sparse engine, emitting verified streaming RIL desktop actions.
+        </div>
+      </div>
+    </section>
+
+    <section class="prose-card" id="pillar1">
+      <div class="pillar-badge">PILLAR 01 &middot; MEMORY &amp; COMPUTE PLACEMENT</div>
+      <h2>1. Asymmetric Module-Aware Offloading: Split by Compute Density, Never by Layer Number</h2>
+      <p>
+        Why is "put Layers 0–5 on GPU and Layers 6–39 on CPU" such a poor fit for hybrid MoE vision-language models? Because <strong>inside every layer</strong> live three fundamentally different kinds of parameters:
+      </p>
+      <ul>
+        <li><strong>Compute-Dense Backbone (<code>~4.2 GiB</code> compressed):</strong> The 27-layer Vision Transformer (<code>ViT</code>), 30 Gated DeltaNet (<code>GDN</code>) + 10 Sparse Attention (<code>QSA</code>) blocks, shared experts, and the 1-layer Multi-Token Prediction (<code>MTP</code>) draft head. These fire on <strong>100% of tokens</strong>—especially the 1,000-token screenshot prefill—and directly govern visual coordinate precision.</li>
+        <li><strong>Bandwidth-Bound Sparse MoE Experts (<code>30.0 GiB</code> FP8 / <code>15.9 GiB</code> INT4):</strong> 40 layers &times; 256 routed experts. They account for over half the checkpoint's bytes, yet any single token activates only 8 out of 256 experts (<strong>just <code>3.125%</code></strong>). Keeping them on an 8 GB GPU wastes 96.8% of VRAM on idle weights; running them on CPU touches only ~12.7 MB per layer in INT4.</li>
+        <li><strong>Zero-FLOP Vocabulary Memory (<code>19.1 GiB</code> PLE / Engram Table):</strong> A 20B-parameter Per-Layer Embedding table that performs <strong>zero matrix multiplications</strong>—just an <code>O(1)</code> index lookup per token.</li>
+      </ul>
+
+      <div class="figure-box">
+        <img src="./assets/tr_fig1_density_split_v2.svg" alt="Asymmetric Module-Aware Offloading Diagram" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>Figure 1.</strong> Skylet keeps 100% of the dense vision, attention, MTP head, and Prefix KV Cache resident inside 8 GB GPU VRAM (<code>7.79 / 8.00 GB</code>), offloading only the sparse routed experts and <code>O(1)</code> PLE lookup table to Host DRAM.
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Practical Payoff:</strong> Screenshot Time-To-First-Token (TTFT) on <em>OSWorld-Verified</em> drops by <strong>10.65&times;</strong> (from <code>5,470 ms</code> down to <strong><code>513 ms</code></strong>), while keeping dense vision and attention on GPU lifts desktop task success rate by <strong>+10.22 percentage points</strong> over naive INT4 offloading under the exact same 8 GB VRAM cap.
+      </div>
+    </section>
+
+    <section class="prose-card" id="pillar2">
+      <div class="pillar-badge">PILLAR 02 &middot; ZERO-COPY CO-EXECUTION</div>
+      <h2>2. Zero-Copy UVA Pinned Memory &amp; Piecewise CUDA Graphs</h2>
+      <p>
+        With dense attention on the GPU and sparse routed experts on the CPU, 40 transformer layers require 40 cross-device transitions per step. Calling blocking <code>cudaMemcpy</code> operations and Python kernel launches 80 times per token would drown the engine in synchronization bubbles.
+      </p>
+      <ul>
+        <li><strong>Unified Virtual Addressing (UVA) Zero-Copy Views:</strong> Both the <code>19.1 GiB</code> PLE lookup table and per-token MoE activation buffers reside in page-locked UVA host memory. GPU Triton kernels read and accumulate cachelines directly over PCIe by index—zero <code>cudaMemcpy</code> calls.</li>
+        <li><strong>Piecewise CUDA Graphs + Lock-Free Worker Pool:</strong> All 40 GPU dense segments are captured into Piecewise CUDA Graphs. At MoE boundaries, pinned C++20 worker threads wake via atomic spin-then-futex signaling and compute cold routed experts <em>in parallel</em> while the GPU runs the shared expert.</li>
+        <li><strong>VRAM-Slack GPU Hot-Expert Cache:</strong> GUI action tokens reuse a small subset of routed experts heavily. Whenever spare VRAM headroom exists, Skylet caches the highest-frequency experts per layer directly on GPU Tensor Cores, intercepting hot routes inside the CUDA Graph without a CPU trip.</li>
+      </ul>
+
+      <div class="figure-box">
+        <img src="./assets/tr_fig2_uva_coexec_v2.svg" alt="Piecewise CUDA Graph and Zero-Copy UVA Pipeline" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>Figure 2.</strong> Replacing blocking per-layer copies and launch stalls with Piecewise CUDA Graphs, UVA pinned cacheline views, and overlapped GPU/CPU expert execution.
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Practical Payoff:</strong> Median decode latency drops by <strong>3.58&times;</strong> (down to <strong><code>14.3 ms/token</code></strong> under an 8 GB VRAM / 12-core cap), turning multi-second waits into smooth cursor trajectories.
+      </div>
+    </section>
+
+    <section class="prose-card" id="pillar3">
+      <div class="pillar-badge">PILLAR 03 &middot; BREAKING THE DDR BANDWIDTH WALL</div>
+      <h2>3. MTP Speculative Decoding with Expert-Union Batching</h2>
+      <p>
+        CPU MoE decoding is bottlenecked not by arithmetic FLOPs, but by <strong>DDR4 / DDR5 memory bandwidth</strong>. Generating one token at a time streams expert weights out of DRAM only to multiply them against a single vector.
+      </p>
+      <ul>
+        <li>Skylet keeps the compact 1-layer Multi-Token Prediction (<code>MTP</code>) head resident on the GPU to propose <code>K+1</code> candidate tokens (such as <code>["click", "!", "511"]</code>) in under a millisecond.</li>
+        <li>During verification, our C++20 dispatcher takes the <strong>set union</strong> of routed experts across all candidate tokens in the batch—streaming each unique expert's weight tiles from DRAM <strong>strictly once</strong> while guaranteeing mathematically identical outputs via rejection sampling.</li>
+      </ul>
+
+      <div class="figure-box">
+        <img src="./assets/tr_fig3_expert_union_v2.svg" alt="MTP Speculative Decoding with Expert-Union Batching" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>Figure 3.</strong> Merging routed experts across speculative draft tokens sweeps DRAM once per batch instead of three separate times.
+        </div>
+      </div>
+
+      <div class="takeaway">
+        <strong>Practical Payoff:</strong> Effective CPU arithmetic intensity rises by <strong>over 2.2&times;</strong> on structured GUI action commands (<code>&laquo;click!511,413&raquo;</code>) with zero loss in output fidelity.
+      </div>
+    </section>
+
+    <section class="prose-card" id="pillar4">
+      <div class="pillar-badge">PILLAR 04 &middot; UNIVERSAL PERSONAL HARDWARE</div>
+      <h2>4. Adaptive Multi-Hardware Engine</h2>
+      <p>
+        Personal computers vary wildly: an <strong>RTX 3070 8 GB</strong> (Ampere <code>SM86</code>) has no hardware FP8 support; desktop AMD Ryzen and Intel Core processors support different vector instructions than Xeon servers; and 64 GB desktops running a browser cannot afford runaway pinned memory.
+      </p>
+      <ul>
+        <li><strong>Dual-Track GPU Execution:</strong> RTX 40 / 50 GPUs run native <code>FP8</code> Tensor Cores, while <strong>RTX 30 Series (<code>SM86</code>)</strong> automatically switches to <code>W4A16 Marlin</code> Tensor Core kernels paired with lossless <code>16-bit BF16</code> ViT and KV Cache—delivering a <strong>7.05&times; speedup</strong> (<code>27.94 s</code> vs. <code>197.07 s</code>) on an 8 GB GeForce RTX 3070.</li>
+        <li><strong>Single-Binary 5-ISA CPU Isolation (<code>0 SIGILL</code>):</strong> Six strictly isolated C++20 translation units compile into one shared library with an <code>SSE4.2</code> entry dispatcher that probes <code>CPUID</code> at runtime and selects <code>AVX2</code>, <code>AVX-VNNI</code> (pinned to high-clock <strong>P-Cores</strong> on hybrid Intel CPUs), <code>AVX-512 VNNI</code>, <code>AVX-512 BF16</code>, or <code>AMX</code>.</li>
+        <li><strong>Automatic Host DRAM Guard:</strong> On <code>&le; 64 GB</code> desktops, Skylet switches the 19.1 GB <code>PLE</code> table to on-demand OS page-cache <code>preadv</code> mode so steady process-tree RSS stays comfortably within <code>~24–49 GB</code>.</li>
+      </ul>
+
+      <div class="figure-box">
+        <img src="./assets/tr_fig4_adaptive_isa_v2.svg" alt="Adaptive Multi-Hardware Execution Engine" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>Figure 4.</strong> Startup capability discovery pairs the optimal GPU Tensor Core track, crash-free CPU ISA, core topology affinity, and DRAM protection policy.
+        </div>
+      </div>
+    </section>
+
+    <section class="prose-card" id="pillar5">
+      <div class="pillar-badge">PILLAR 05 &middot; FULL-DUPLEX INTERACTION</div>
+      <h2>5. Inter-Frame Visual Redundancy Gating &amp; Any-Time Full-Duplex Preemption</h2>
+      <p>
+        Profiling continuous 10 Hz CUA loops revealed that nearly <strong>75% of naive inference turns</strong> were spent re-reading an unchanged screen and emitting <code>&laquo;noop!&raquo;</code> ("do nothing"). On an edge device, wasting compute on static frames delays the agent right when the UI actually updates.
+      </p>
+      <ul>
+        <li><strong><code>32&times;32</code> Tile-Delta Visual Gating:</strong> Before launching an expensive Vision Transformer pass, Skylet partitions each incoming <code>1280&times;720</code> desktop frame into a grid of lossless <code>32&times;32</code> RGB tiles and compares per-tile pixel deltas against the previous frame in <code>O(1)</code> CPU time. Whenever the screen is static or an animation is still settling below threshold, the runtime gates the redundant GPU wake entirely—sparing edge hardware from burning cycles on <code>&laquo;noop!&raquo;</code> turns so full compute headroom is ready the instant a UI change or user command arrives.</li>
+        <li><strong><code>82.4%</code> Prefix KV Cache Reuse:</strong> Multi-step desktop workflows accumulate dozens of historical screenshots and action turns that would otherwise trigger seconds of repeated prefill at every step. Skylet maintains a 64-token-aligned sliding-window Prefix KV Cache directly in GPU VRAM, matching shared context blocks across sequential GUI steps so only newly appended visual and speech tokens are encoded—reusing <code>82.4%</code> of prompt tokens across <em>OSWorld-Verified</em> while keeping KV memory strictly bounded within 8 GB.</li>
+        <li><strong><code>&lt; 32 ms</code> Voice &amp; Visual Preemption:</strong> Local CPU <code>Silero-VAD + SenseVoice-Small (INT8)</code> detects speech onset in <code>&lt; 32 ms</code>, anchors the concurrent screen frame, aborts stale in-flight decodes, flushes unexecuted X11 actions (<code>cancel_act</code>), and responds immediately—cutting post-interruption speech spill by <strong>3.21&times;</strong> on <em>OmniInteract</em>.</li>
+      </ul>
+
+      <div class="figure-box">
+        <img src="./assets/tr_fig5_gating_preempt_v2.svg" alt="Visual Redundancy Gating and Full-Duplex Preemption" onclick="openLightbox(this.src)">
+        <div class="figcaption">
+          <strong>Figure 5.</strong> Eliminating static-screen <code>&laquo;noop!&raquo;</code> polling and preempting stale mid-decode turns upon live speech or UI changes.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="https://fact-lab.hkust.edu.hk/" target="_blank" rel="noopener noreferrer" class="footer-affil" title="Visit HKUST JC STEM Lab of Future Advanced Computing Technologies">
+        <img src="./assets/hkust_logo.svg" alt="The Hong Kong University of Science and Technology">
+        <span class="affil-vdivider" aria-hidden="true"></span>
+        <img src="./assets/fact_lab_logo.svg" alt="JC STEM Lab of Future Advanced Computing Technologies">
+      </a>
+      <p>
+        <a href="./index.html">&larr; Back to Demos</a> &nbsp;&middot;&nbsp;
+        <strong>Skylet</strong> (Apache-2.0 License)
+      </p>
+    </footer>
+  </article>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="Zoomed Diagram">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('progress-fill').style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }, { passive: true });
+
+    const sections = ['problem', 'pillar1', 'pillar2', 'pillar3', 'pillar4', 'pillar5'];
+    const links = Array.from(document.querySelectorAll('#toc-nav a'));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-25% 0px -60% 0px' });
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) obs.observe(el);
+    });
+  </script>
+</body>
+</html>

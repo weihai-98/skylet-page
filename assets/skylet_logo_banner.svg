@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 132" width="860" height="132" role="img" aria-label="Skylet Brand Header">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A296B"/>
+      <stop offset="52%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="pillBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#F0F9FF"/>
+    </linearGradient>
+    <filter id="softShadow" x="-8%" y="-12%" width="116%" height="132%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="10" y="10" width="840" height="112" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#softShadow)"/>
+
+  <!-- Geometric Wing + Cursor Emblem -->
+  <g transform="translate(38, 26)">
+    <rect x="0" y="0" width="80" height="80" rx="20" fill="url(#skyGrad)"/>
+    <path d="M22 54 L40 19 L58 54 L40 44 Z" fill="#FFFFFF"/>
+    <circle cx="40" cy="57" r="4.5" fill="#A7F3D0"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="140" y="57" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" letter-spacing="-0.8" fill="#0F172A">Skylet</text>
+
+  <text x="140" y="86" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="600" fill="#475569">Your First Efficient On-Device Personal Computer-Use Agents</text>
+
+  <!-- Right Hardware Budget Pill -->
+  <g transform="translate(616, 28)">
+    <rect x="0" y="0" width="206" height="76" rx="14" fill="url(#pillBg)" stroke="#BAE6FD" stroke-width="1"/>
+    <text x="103" y="24" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0369A1">ON-DEVICE BUDGET</text>
+    <text x="103" y="45" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="800" fill="#0F172A">&#8804; 8 GB GPU VRAM</text>
+    <text x="103" y="63" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="600" fill="#059669">Consumer CPU &amp; &#8804; 64 GB RAM</text>
+  </g>
+</svg>

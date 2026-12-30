@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="376" viewBox="0 0 1040 376" role="img" aria-label="Pillar 5 Visual Gating and Full-Duplex Preemption">
+  <defs>
+    <filter id="s5" x="-4%" y="-5%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="aEm5" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669"/>
+    </marker>
+    <marker id="aAm5" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EA580C"/>
+    </marker>
+  </defs>
+
+  <rect width="1040" height="376" rx="22" fill="#F8FAFC" stroke="#DCE7F2" stroke-width="1.5"/>
+  <text x="34" y="40" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="800" fill="#0F172A" letter-spacing="-0.3">Tile-Delta Visual Gating &amp; &lt; 32 ms Full-Duplex Voice Preemption</text>
+
+  <!-- TOP CARD: VISUAL REDUNDANCY GATING -->
+  <g transform="translate(32, 62)" filter="url(#s5)">
+    <rect width="976" height="134" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="24" y="32" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#0F172A">1. 32&#215;32 Tile-Delta Screen Gate</text>
+    <rect x="748" y="13" width="206" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="851" y="30" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#059669">82.4% Prefix KV Reuse</text>
+
+    <!-- Frame Stream Sequence -->
+    <rect x="24" y="52" width="188" height="62" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+    <text x="118" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">Frame t &#183; UI Active</text>
+    <text x="118" y="99" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">&#8594; Run ViT &amp; Action</text>
+
+    <line x1="218" y1="83" x2="246" y2="83" stroke="#059669" stroke-width="2.2" marker-end="url(#aEm5)"/>
+
+    <rect x="254" y="52" width="220" height="62" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4"/>
+    <text x="364" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#64748B">Frame t+1 &#183; Static</text>
+    <text x="364" y="99" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#94A3B8">Tile Diff = 0 &#183; Skipped</text>
+
+    <rect x="490" y="52" width="220" height="62" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="5 4"/>
+    <text x="600" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#64748B">Frame t+2 &#183; Static</text>
+    <text x="600" y="99" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#94A3B8">Tile Diff = 0 &#183; Skipped</text>
+
+    <line x1="718" y1="83" x2="748" y2="83" stroke="#059669" stroke-width="2.2" marker-end="url(#aEm5)"/>
+
+    <rect x="756" y="52" width="198" height="62" rx="12" fill="#ECFDF5" stroke="#34D399" stroke-width="1.5"/>
+    <text x="855" y="79" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">Frame t+3 &#183; Changed</text>
+    <text x="855" y="99" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">&#8594; Instant GPU Wake</text>
+  </g>
+
+  <!-- BOTTOM CARD: VOICE BARGE-IN PREEMPTION -->
+  <g transform="translate(32, 214)" filter="url(#s5)">
+    <rect width="976" height="136" rx="18" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.8"/>
+    <text x="24" y="32" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" fill="#0F172A">2. Any-Time Voice &amp; UI Preemption</text>
+    <rect x="748" y="13" width="206" height="26" rx="13" fill="#FFF7ED" stroke="#FDBA74"/>
+    <text x="851" y="30" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11.2" font-weight="700" fill="#C2410C">3.2&#215; Less Speech Spill</text>
+
+    <!-- Stale decode interrupted -->
+    <rect x="24" y="54" width="224" height="62" rx="12" fill="#F1F5F9" stroke="#CBD5E1"/>
+    <text x="136" y="81" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#475569">In-Flight Decode</text>
+    <text x="136" y="101" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" fill="#64748B">Old GUI trajectory</text>
+
+    <line x1="254" y1="85" x2="288" y2="85" stroke="#EA580C" stroke-width="2.6" marker-end="url(#aAm5)"/>
+
+    <!-- Voice Barge-in Trigger -->
+    <rect x="296" y="54" width="214" height="62" rx="12" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.6"/>
+    <text x="403" y="81" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#9A3412">Voice Onset (&lt; 32 ms)</text>
+    <text x="403" y="101" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#EA580C">Anchors live screen</text>
+
+    <line x1="516" y1="85" x2="550" y2="85" stroke="#EA580C" stroke-width="2.6" marker-end="url(#aAm5)"/>
+
+    <!-- Abort & Flush -->
+    <rect x="558" y="54" width="166" height="62" rx="12" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.4"/>
+    <text x="641" y="81" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#9F1239">Abort &amp; Flush</text>
+    <text x="641" y="101" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#BE123C">cancel_act queue</text>
+
+    <line x1="730" y1="85" x2="764" y2="85" stroke="#059669" stroke-width="2.6" marker-end="url(#aEm5)"/>
+
+    <!-- Fresh Response -->
+    <rect x="772" y="54" width="182" height="62" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6"/>
+    <text x="863" y="81" text-anchor="middle" font-family="'Plus Jakarta Sans', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="800" fill="#064E3B">Fresh Action</text>
+    <text x="863" y="101" text-anchor="middle" font-family="'JetBrains Mono', Consolas, 'Liberation Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">Zero stale clicks</text>
+  </g>
+</svg>

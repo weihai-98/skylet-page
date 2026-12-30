@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="508" viewBox="0 0 1140 508" role="img" aria-label="Pillar 2 Zero-Copy UVA and Piecewise CUDA Graphs">
+  <defs>
+    <marker id="arrMain" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0F172A"/>
+    </marker>
+    <marker id="arrGpu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrCpu" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrSig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
+      <path d="M 0 1.2 L 9.2 5 L 0 8.8 z" fill="#C2410C"/>
+    </marker>
+    <marker id="arrThin" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto">
+      <path d="M 0 1.5 L 8.8 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <pattern id="stallDiag" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#C2410C" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+  <rect x="0.5" y="0.5" width="1139" height="507" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="19.5" font-weight="800" fill="#0F172A" letter-spacing="-0.3">Zero-Copy UVA &amp; Piecewise CUDA Graph Co-Execution</text>
+  <text x="24" y="56" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.6" fill="#475569">Eliminating 80 PCIe host&#8211;device copy &amp; launch stalls per token across all 40 hybrid MoE layers</text>
+<g transform="translate(724.4, 10)">
+  <rect x="0" y="0" width="391.6" height="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <rect x="12.0" y="7.5" width="13" height="13" fill="#0F766E"/>
+  <text x="30.0" y="18.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">GPU Graph</text>
+  <rect x="113.8" y="7.5" width="13" height="13" fill="#1D4ED8"/>
+  <text x="131.8" y="18.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">CPU / UVA</text>
+  <rect x="218.8" y="7.5" width="13" height="13" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <text x="236.8" y="18.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Sync Stall</text>
+  <rect x="323.5" y="7.5" width="13" height="13" fill="#E2E8F0"/>
+  <text x="341.5" y="18.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#0F172A">Idle</text>
+</g>
+  <line x1="22" y1="68" x2="1118" y2="68" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="24" y="91" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#C2410C">STANDARD OFFLOAD TIMELINE (Layer &#8467; &#8594; &#8467;+1, Repeated &#215;40 / Token)</text>
+  <text x="1116" y="91" text-anchor="end" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800" fill="#C2410C">Median TPOT: 51.21 ms / tok</text>
+  <text x="24" y="122" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" font-weight="800" fill="#475569">GPU</text>
+  <rect x="76" y="102" width="102" height="28" fill="#0F766E"/>
+  <text x="127" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Attn &#8467;</text>
+  <rect x="178" y="102" width="154" height="28" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <rect x="192" y="106" width="126" height="20" fill="#FFFFFF"/>
+  <text x="255" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C">PCIe D&#8594;H Copy</text>
+  <rect x="332" y="102" width="244" height="28" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <text x="454" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">GPU Idle (waiting for CPU)</text>
+  <rect x="576" y="102" width="154" height="28" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <rect x="590" y="106" width="126" height="20" fill="#FFFFFF"/>
+  <text x="653" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C">PCIe H&#8594;D Copy</text>
+  <rect x="730" y="102" width="148" height="28" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <rect x="742" y="106" width="124" height="20" fill="#FFFFFF"/>
+  <text x="804" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C">Kernel Launch</text>
+  <rect x="878" y="102" width="108" height="28" fill="#0F766E"/>
+  <text x="932" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Attn &#8467;+1</text>
+  <rect x="986" y="102" width="130" height="28" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <rect x="998" y="106" width="106" height="20" fill="#FFFFFF"/>
+  <text x="1051" y="121" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C2410C">Stall &#215;40</text>
+  <text x="24" y="156" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" font-weight="800" fill="#475569">CPU</text>
+  <rect x="76" y="136" width="256" height="28" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <text x="204" y="155" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">CPU Idle</text>
+  <rect x="332" y="136" width="244" height="28" fill="#1D4ED8"/>
+  <text x="454" y="155" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Sequential CPU MoE (6 cores)</text>
+  <rect x="576" y="136" width="540" height="28" fill="#E2E8F0" stroke="#CBD5E1"/>
+  <text x="846" y="155" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">CPU Idle (blocked on 80 sync PCIe copies &amp; launches / token)</text>
+  <rect x="24" y="180" width="1092" height="312" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.7"/>
+  <line x1="24" y1="180" x2="1116" y2="180" stroke="#0F766E" stroke-width="4.2"/>
+  <text x="42" y="206" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="800" fill="#0F172A">SKYLET OVERLAPPED CO-EXECUTION &amp; ZERO-COPY UVA</text>
+  <text x="1098" y="206" text-anchor="end" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="800" fill="#0F766E">Median TPOT: 14.30 ms / tok (3.58&#215; faster)</text>
+  <text x="42" y="248" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#0F766E">GPU</text>
+  <text x="42" y="267" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Stream 0</text>
+  <rect x="114" y="222" width="256" height="64" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+<g transform="translate(126.0, 238.0)">
+  <polygon points="0.0,34.0 0.0,0.0 16.0,-6.0 16.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="5.0,34.0 5.0,0.0 21.0,-6.0 21.0,28.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="10.0,34.0 10.0,0.0 26.0,-6.0 26.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="15.0,34.0 15.0,0.0 31.0,-6.0 31.0,28.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="20.0,34.0 20.0,0.0 36.0,-6.0 36.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+  <text x="190" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#0F172A">CUDA Graph Seg &#8467;</text>
+  <text x="190" y="269" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.8" fill="#475569">Attn + <tspan font-style="italic">g</tspan> = TopK(<tspan font-style="italic">W</tspan><tspan dy="3" font-size="9">r</tspan><tspan dy="-3" font-style="italic">h</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3">)</tspan></text>
+  <line x1="370" y1="254" x2="404" y2="254" stroke="#0F766E" stroke-width="3.8" marker-end="url(#arrGpu)"/>
+  <rect x="410" y="222" width="298" height="64" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+<g transform="translate(422.0, 235.0)">
+  <rect x="0.0" y="0.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="8.5" y="0.0" width="6.5" height="6.5" fill="#0F766E"/>
+  <rect x="17.0" y="0.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="25.5" y="0.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="0.0" y="8.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="8.5" y="8.5" width="6.5" height="6.5" fill="#0F766E"/>
+  <rect x="17.0" y="8.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="25.5" y="8.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="0.0" y="17.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="8.5" y="17.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="17.0" y="17.0" width="6.5" height="6.5" fill="#0F766E"/>
+  <rect x="25.5" y="17.0" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="0.0" y="25.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="8.5" y="25.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+  <rect x="17.0" y="25.5" width="6.5" height="6.5" fill="#0F766E"/>
+  <rect x="25.5" y="25.5" width="6.5" height="6.5" fill="#E2E8F0"/>
+</g>
+  <text x="472" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#0F766E">Shared Expert + Hot Cache</text>
+  <text x="472" y="269" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.8" fill="#0F172A"><tspan font-style="italic">W</tspan><tspan dy="3" font-size="9">sh</tspan><tspan dy="-3" font-style="italic">h</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> + &#8721;</tspan><tspan dy="3" font-size="9"><tspan font-style="italic">i</tspan>&#8712;<tspan font-style="italic">H</tspan></tspan><tspan dy="-3"> </tspan><tspan font-style="italic">g</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-style="italic">W</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-style="italic">h</tspan><tspan dy="3" font-size="9">t</tspan></text>
+  <line x1="708" y1="254" x2="738" y2="254" stroke="#0F766E" stroke-width="3.8" marker-end="url(#arrGpu)"/>
+<g><circle cx="758.0" cy="254.0" r="14.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.75"/><text x="758.0" y="260.3" text-anchor="middle" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="18" font-weight="700" fill="#0F172A">&#8853;</text></g>
+  <line x1="773" y1="254" x2="802" y2="254" stroke="#0F766E" stroke-width="3.8" marker-end="url(#arrGpu)"/>
+  <rect x="808" y="222" width="290" height="64" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+<g transform="translate(820.0, 238.0)">
+  <polygon points="0.0,34.0 0.0,0.0 16.0,-6.0 16.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="5.0,34.0 5.0,0.0 21.0,-6.0 21.0,28.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="10.0,34.0 10.0,0.0 26.0,-6.0 26.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="15.0,34.0 15.0,0.0 31.0,-6.0 31.0,28.0" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="20.0,34.0 20.0,0.0 36.0,-6.0 36.0,28.0" fill="#5EEAD4" stroke="#0F766E" stroke-width="1.3" stroke-linejoin="round"/>
+</g>
+  <text x="884" y="247" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="800" fill="#0F172A">CUDA Graph Seg &#8467;+1</text>
+  <text x="884" y="269" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.2" font-weight="600" fill="#0F766E">0 launch gap &#183; UVA read</text>
+  <line x1="114" y1="300" x2="1098" y2="300" stroke="#CBD5E1" stroke-width="1.1"/>
+  <line x1="114" y1="344" x2="1098" y2="344" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="42" y="319" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" font-weight="800" fill="#0F172A">UVA</text>
+  <text x="42" y="337" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Pinned</text>
+  <text x="122" y="327" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.8" fill="#0F172A">Cacheline <tspan font-style="italic">h</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3"> :</tspan></text>
+<g transform="translate(226.0, 313.0)">
+  <rect x="0.0" y="0.0" width="16.0" height="17.0" fill="#0F766E" stroke="#0F172A" stroke-width="0.95"/>
+  <rect x="16.0" y="0.0" width="16.0" height="17.0" fill="#5EEAD4" stroke="#0F172A" stroke-width="0.95"/>
+  <rect x="32.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#0F172A" stroke-width="0.95"/>
+  <rect x="48.0" y="0.0" width="16.0" height="17.0" fill="#0F766E" stroke="#0F172A" stroke-width="0.95"/>
+  <rect x="64.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#0F172A" stroke-width="0.95"/>
+  <rect x="80.0" y="0.0" width="16.0" height="17.0" fill="#5EEAD4" stroke="#0F172A" stroke-width="0.95"/>
+</g>
+  <text x="454" y="327" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.8" fill="#1D4ED8">Cold &#916;<tspan font-style="italic">h</tspan><tspan dy="3" font-size="9">CPU</tspan><tspan dy="-3"> :</tspan></text>
+<g transform="translate(556.0, 313.0)">
+  <rect x="0.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="16.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="32.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="48.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="64.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="80.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+</g>
+  <text x="814" y="327" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.8" fill="#1D4ED8">PLE row <tspan font-style="italic">E</tspan>[<tspan font-style="italic">x</tspan><tspan dy="3" font-size="9">t</tspan><tspan dy="-3">] :</tspan></text>
+<g transform="translate(930.0, 313.0)">
+  <rect x="0.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="16.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="32.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="48.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="64.0" y="0.0" width="16.0" height="17.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="80.0" y="0.0" width="16.0" height="17.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+</g>
+  <path d="M 978 313 V 290" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrCpu)"/>
+  <text x="42" y="394" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#1D4ED8">CPU</text>
+  <text x="42" y="414" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">9 Cores</text>
+  <rect x="114" y="358" width="256" height="92" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="128" y="381" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="800" fill="#1D4ED8">Spin-Futex Wake &amp; Prefetch</text>
+<g transform="translate(128.0, 391.0)">
+  <rect x="0.0" y="0.0" width="24.0" height="15.0" fill="#5EEAD4" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="24.0" y="0.0" width="24.0" height="15.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="48.0" y="0.0" width="24.0" height="15.0" fill="#93C5FD" stroke="#1D4ED8" stroke-width="0.95"/>
+  <rect x="72.0" y="0.0" width="24.0" height="15.0" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0.95"/>
+</g>
+  <text x="234" y="403" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#0F172A">&lt; 1 &#181;s wake</text>
+  <text x="128" y="434" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">0 OS syscalls &#183; L2 tile prefetch</text>
+  <path d="M 274 286 V 310" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrCpu)"/>
+  <path d="M 274 330 V 354" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrCpu)"/>
+  <line x1="370" y1="404" x2="404" y2="404" stroke="#1D4ED8" stroke-width="2.6" marker-end="url(#arrCpu)"/>
+  <rect x="410" y="358" width="298" height="92" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.7"/>
+  <rect x="422" y="370" width="118" height="7.5" fill="#1D4ED8"/>
+  <rect x="422" y="382" width="118" height="7.5" fill="#93C5FD"/>
+  <rect x="422" y="394" width="118" height="7.5" fill="#1D4ED8"/>
+  <rect x="422" y="406" width="118" height="7.5" fill="#93C5FD"/>
+  <rect x="422" y="418" width="118" height="7.5" fill="#1D4ED8"/>
+  <rect x="422" y="430" width="118" height="7.5" fill="#93C5FD"/>
+  <text x="554" y="383" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#0F172A">Cold Routed MoE</text>
+  <text x="554" y="407" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="13" fill="#1D4ED8">&#8721;<tspan dy="3" font-size="9"><tspan font-style="italic">i</tspan>&#8713;<tspan font-style="italic">H</tspan></tspan><tspan dy="-3"> </tspan><tspan font-style="italic">g</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-style="italic">W</tspan><tspan dy="3" font-size="9">i</tspan><tspan dy="-3" font-style="italic">h</tspan><tspan dy="3" font-size="9">t</tspan></text>
+  <text x="554" y="433" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Lock-free C++20</text>
+  <path d="M 604 358 V 333" fill="none" stroke="#1D4ED8" stroke-width="2.2" marker-end="url(#arrCpu)"/>
+  <path d="M 708 404 H 758 V 273" fill="none" stroke="#1D4ED8" stroke-width="2.4" marker-end="url(#arrCpu)"/>
+  <rect x="808" y="358" width="290" height="92" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+  <text x="822" y="381" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" font-weight="800" fill="#0F172A">Decode TPOT Payoff</text>
+  <text x="822" y="404" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">Naive</text>
+  <rect x="876" y="391" width="136" height="14" fill="url(#stallDiag)" stroke="#C2410C" stroke-width="1"/>
+  <text x="1020" y="404" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" font-weight="700" fill="#C2410C">51.2 ms</text>
+  <text x="822" y="427" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E">Skylet</text>
+  <rect x="876" y="414" width="38" height="14" fill="#0F766E"/>
+  <text x="922" y="427" font-family="'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.2" font-weight="800" fill="#0F766E">14.3 ms (3.58&#215;)</text>
+  <text x="822" y="444" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#475569">0 host&#8211;device copy &#183; 100% overlap</text>
+  <line x1="114" y1="464" x2="1094" y2="464" stroke="#475569" stroke-width="1.2" marker-end="url(#arrThin)"/>
+  <text x="606" y="482" text-anchor="middle" font-family="Georgia, 'STIX Two Math', 'Times New Roman', Times, serif" font-size="12.4" font-style="italic" fill="#475569">Wall-clock decode timeline t across layer boundary &#8467; &#8594; &#8467;+1</text>
+</svg>

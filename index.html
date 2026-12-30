@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skylet — Your First Efficient On-Device Personal Computer-Use Agents</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/skylet_mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-glass: rgba(255, 255, 255, 0.93);
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-body: #334155;
+      --ink-muted: #64748B;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --sky: #0284C7;
+      --sky-soft: #F0F9FF;
+      --sky-border: #BAE6FD;
+      --amber: #EA580C;
+      --amber-soft: #FFF7ED;
+      --amber-border: #FED7AA;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 46px rgba(15, 23, 42, 0.07);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 440px at 50% -90px, rgba(2, 132, 199, 0.11), transparent 72%),
+        radial-gradient(ellipse 55% 340px at 85% 60px, rgba(13, 148, 136, 0.075), transparent 70%);
+      background-repeat: no-repeat;
+      color: var(--ink-body);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+    }
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Floating Glass Nav */
+    .topnav {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      max-width: 1180px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+    }
+    .topnav-bar {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 999px;
+      padding: 10px 18px 10px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      display: block;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 8px rgba(2, 132, 199, 0.22));
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--emerald); }
+    .nav-cta {
+      background: linear-gradient(135deg, #0369A1, #0D9488);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem !important;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(3, 105, 161, 0.30);
+    }
+    .nav-right-mobile {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s ease;
+    }
+    .nav-toggle:hover {
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+    @media (max-width: 880px) {
+      .topnav {
+        padding: 0 14px;
+      }
+      .topnav-bar {
+        position: relative;
+        padding: 8px 10px 8px 16px;
+        gap: 10px;
+      }
+      .nav-right-mobile {
+        display: inline-flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 12px;
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .nav-links.open {
+        display: grid;
+      }
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        font-size: 0.88rem;
+        text-align: center;
+      }
+      .nav-links a.nav-cta {
+        display: none;
+      }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .container.theater-wide {
+      max-width: 1400px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 34px 0 36px;
+      text-align: center;
+    }
+    .hero-affiliation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 26px;
+      margin: 0 auto 22px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .hero-affiliation:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+    .hero-affil-logo {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .hero-affil-divider {
+      width: 1.5px;
+      height: 34px;
+      background-color: #CBD5E1;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .hero-affiliation { gap: 16px; margin-bottom: 20px; }
+      .hero-affil-logo { height: 31px; }
+      .hero-affil-divider { height: 25px; }
+    }
+    .hero-title-block {
+      max-width: 980px;
+      margin: 0 auto 28px;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.4vw, 3.45rem);
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.035em;
+      line-height: 1.14;
+      max-width: 980px;
+      margin: 0 auto 14px;
+    }
+    .hero h1 span.grad-text {
+      background: linear-gradient(120deg, #0A296B 0%, #0284C7 48%, #059669 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.hero-motto {
+      font-family: 'Cormorant Garamond', 'Playfair Display', 'Palatino Linotype', Baskerville, Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.36rem, 2.35vw, 1.78rem);
+      line-height: 1.38;
+      letter-spacing: 0.012em;
+      max-width: 880px;
+      margin: 0 auto;
+      background: linear-gradient(115deg, #1E3A8A 0%, #0369A1 50%, #047857 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .btn-project {
+      background: linear-gradient(135deg, #0A296B, #0284C7);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.24);
+    }
+    .btn-project:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+    }
+    .btn-primary:hover { background: var(--emerald); transform: translateY(-1px); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #0D9488);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(5, 150, 105, 0.24);
+    }
+    .btn-emerald:hover { transform: translateY(-1px); filter: brightness(1.03); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { border-color: var(--emerald); color: var(--emerald-dark); transform: translateY(-1px); }
+
+    /* Metric Bento Strip */
+    .bento-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 880px) { .bento-metrics { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .bento-metrics { grid-template-columns: 1fr; } }
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .metric-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    .metric-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .metric-big {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .metric-big.emerald { color: var(--emerald); }
+    .metric-big.sky { color: var(--sky); }
+    .metric-big.amber { color: var(--amber); }
+    .metric-sub {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section { padding: 40px 0; scroll-margin-top: 76px; }
+    .cinema-card { scroll-margin-top: 82px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+    }
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      max-width: 680px;
+      margin-top: 4px;
+    }
+
+    /* Cinema Showcase Card */
+    .cinema-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 28px;
+    }
+    .cinema-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .cinema-top h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .hw-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .hw-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .hw-pill.em { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-border); }
+    .hw-pill.sk { background: var(--sky-soft); color: #0369A1; border: 1px solid var(--sky-border); }
+    .hw-pill.am { background: var(--amber-soft); color: #9A3412; border: 1px solid var(--amber-border); }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .video-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-body);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: #FFFFFF; }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+    .tab-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.12);
+      color: var(--emerald-dark);
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .speed-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .speed-btn {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.14s;
+    }
+    .speed-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .video-viewport {
+      background: #EEF2F7;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .video-viewport video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #EEF2F7;
+    }
+    .video-hud {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+    }
+    .hud-title {
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+    .hud-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-chip {
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Interactive Mechanism Explorer */
+    .explorer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .arch-hero-wrap {
+      margin-bottom: 22px;
+    }
+    .arch-hero-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+    }
+    .pillar-bar-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .pillar-bar-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .mech-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mech-btn {
+      cursor: pointer;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .mech-btn:hover { border-color: var(--emerald); color: var(--emerald-dark); background: #FFFFFF; }
+    .mech-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.10);
+    }
+    .mech-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .mech-stage {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .mech-stage img {
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      display: block;
+    }
+    .mech-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 4px 6px 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+    .svg-full {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .roadmap-picture {
+      display: block;
+      width: 100%;
+    }
+    .roadmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 10px 26px rgba(15, 23, 42, 0.05));
+    }
+    @media (max-width: 768px) {
+      .roadmap-svg {
+        max-width: 510px;
+        margin: 0 auto;
+      }
+    }
+    .footnote {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      color: #0C4A6E;
+      font-size: 0.85rem;
+    }
+
+    /* Copyable Terminal Block */
+    .term-card {
+      background: #0F172A;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+    }
+    .term-bar {
+      background: #1E293B;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .term-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #475569;
+    }
+    .copy-btn {
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .term-card pre {
+      color: #F8FAFC;
+      padding: 18px 22px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 0 46px;
+      margin-top: 28px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+    .footer-affil {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-decoration: none;
+      margin-bottom: 16px;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .footer-affil:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
+    .footer-affil img {
+      height: 38px;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+    .footer-affil-divider {
+      width: 1.5px;
+      height: 30px;
+      background-color: #CBD5E1;
+      border-radius: 1px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) {
+      .footer-affil { gap: 14px; }
+      .footer-affil img { height: 28px; }
+      .footer-affil-divider { height: 22px; }
+    }
+    footer a { color: var(--sky); text-decoration: none; font-weight: 700; }
+    footer a:hover { color: var(--emerald); }
+  </style>
+</head>
+<body>
+
+  <header class="topnav">
+    <div class="topnav-bar">
+      <a href="#" class="brand">
+        <img src="./assets/skylet_mark.svg" alt="Skylet Logo" class="brand-logo">
+        <span>Skylet</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#demo-gallery" onclick="closeMobileNav()">Demos</a>
+        <a href="#benchmarks" onclick="closeMobileNav()">Benchmarks</a>
+        <a href="#how-it-works" onclick="closeMobileNav()">Architecture</a>
+        <a href="#hardware" onclick="closeMobileNav()">Hardware</a>
+        <a href="#roadmap" onclick="closeMobileNav()">Roadmap</a>
+        <a href="#quickstart" onclick="closeMobileNav()">Quickstart</a>
+        <a href="./technical-report.html" class="nav-cta">Technical Report &rarr;</a>
+      </nav>
+      <div class="nav-right-mobile">
+        <a href="./technical-report.html" class="nav-cta" style="text-decoration:none;font-weight:700;padding:7px 13px;font-size:0.8rem !important;white-space:nowrap;">Technical Report &rarr;</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+          <svg id="nav-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg id="nav-icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none;"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-container">
+    <!-- Hero -->
+    <section class="hero">
+      <a href="https://fact-lab.hkust.edu.hk/" target="_blank" rel="noopener noreferrer" class="hero-affiliation" title="Visit HKUST JC STEM Lab of Future Advanced Computing Technologies">
+        <img src="./assets/hkust_logo.svg" alt="The Hong Kong University of Science and Technology" class="hero-affil-logo">
+        <span class="hero-affil-divider" aria-hidden="true"></span>
+        <img src="./assets/fact_lab_logo.svg" alt="JC STEM Lab of Future Advanced Computing Technologies" class="hero-affil-logo">
+      </a>
+      <div class="hero-title-block">
+        <h1><span class="grad-text">Skylet:</span> Your First Efficient <span class="grad-text">On-Device Personal</span> Computer-Use Agents</h1>
+        <p class="hero-motto">
+          Agents make the impossible possible. Skylet brings that magic to everyone.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a href="https://github.com/weihai-98/Skylet" target="_blank" rel="noopener noreferrer" class="btn btn-project">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="flex-shrink:0;">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          Project
+        </a>
+        <a href="#demo-gallery" class="btn btn-emerald">&#9654; Watch Demos</a>
+        <a href="./technical-report.html" class="btn btn-primary">Technical Report &rarr;</a>
+        <a href="#quickstart" class="btn btn-secondary">Quickstart</a>
+      </div>
+
+      <div class="bento-metrics">
+        <div class="metric-tile">
+          <div class="metric-kicker">On-Device GPU Budget</div>
+          <div class="metric-big emerald">&le; 8 GB VRAM</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-kicker">Constrained 8GB Platform</div>
+          <div class="metric-big emerald">8.47&times; Faster</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-kicker">Consumer RTX 3070 8GB</div>
+          <div class="metric-big amber">7.05&times; Faster</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-kicker">OSWorld-Verified Accuracy</div>
+          <div class="metric-big sky">+10.22 pts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Platform Interactive Video Gallery -->
+    <section id="demo-gallery">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Side-by-Side Comparison</div>
+          <h2>Demos</h2>
+          <p>Authentic 1&times; real-time head-to-head races comparing <strong>Skylet</strong> against <strong>NaiveOffloadCUA (INT4)</strong> under identical hardware caps.</p>
+        </div>
+        <button class="btn btn-secondary" style="padding:8px 14px;font-size:0.82rem;" onclick="toggleTheaterMode(this)">&#8596; Theater Width</button>
+      </div>
+
+      <!-- PART I -->
+      <div class="cinema-card" id="part1-stage">
+        <div class="cinema-top">
+          <h3>Part I &mdash; Constrained 8 GB Platform (NVIDIA L20 Capped)</h3>
+          <div class="hw-tag-row">
+            <span class="hw-pill em">&le; 8 GB VRAM</span>
+            <span class="hw-pill sk">12 CPU Cores</span>
+            <span class="hw-pill am">&le; 64 GB DRAM</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="video-tabs">
+            <button class="tab-btn active" id="tab-demo-aim-l20" onclick="selectP1(this)"
+              data-hash="demo-aim-l20"
+              data-src="./videos/aim_trainer_l20_8gb.mp4"
+              data-poster="./assets/posters/aim_trainer_l20.jpg"
+              data-title="Aim Trainer (30 Continuous Targets)"
+              data-c1="8.47&times; Speedup"
+              data-c2="21.21 s vs. 179.60 s"
+              data-c3="355 pts vs. 39 pts">
+              Aim Trainer <span class="tab-badge">8.47&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-forcequit" onclick="selectP1(this)"
+              data-hash="demo-forcequit"
+              data-src="./videos/osworld_multi_apps_2b9493d7.mp4"
+              data-poster="./assets/posters/osworld_multi_apps_2b9493d7.jpg"
+              data-title="Force-Quit Frozen Application (OSWorld-Verified)"
+              data-c1="4.38&times; Speedup"
+              data-c2="38.24 s vs. 167.54 s"
+              data-c3="Score: 1.0 vs. 0.0">
+              Force-Quit Frozen App <span class="tab-badge">4.38&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-vlc" onclick="selectP1(this)"
+              data-hash="demo-vlc"
+              data-src="./videos/osworld_vlc_59f21cfb.mp4"
+              data-poster="./assets/posters/osworld_vlc_59f21cfb.jpg"
+              data-title="VLC Desktop Video Control (OSWorld-Verified)"
+              data-c1="3.88&times; Speedup"
+              data-c2="41.25 s vs. 160.25 s"
+              data-c3="Score: 1.0 vs. 0.0">
+              VLC Media Control <span class="tab-badge">3.88&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-multiapps" onclick="selectP1(this)"
+              data-hash="demo-multiapps"
+              data-src="./videos/osworld_multi_apps_716a6079.mp4"
+              data-poster="./assets/posters/osworld_multi_apps_716a6079.jpg"
+              data-title="Multi-App File Search &amp; Workflow (OSWorld-Verified)"
+              data-c1="2.81&times; Speedup"
+              data-c2="61.05 s vs. 171.43 s"
+              data-c3="Score: 1.0 vs. 0.0">
+              Multi-App File Workflow <span class="tab-badge">2.81&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-thunderbird" onclick="selectP1(this)"
+              data-hash="demo-thunderbird"
+              data-src="./videos/osworld_thunderbird_dfac9ee8.mp4"
+              data-poster="./assets/posters/osworld_thunderbird_dfac9ee8.jpg"
+              data-title="Thunderbird Account Setup (OSWorld-Verified)"
+              data-c1="2.26&times; Speedup"
+              data-c2="33.76 s vs. 76.20 s"
+              data-c3="Score: 1.0 vs. 1.0">
+              Thunderbird Account Setup <span class="tab-badge">2.26&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-tblogin" onclick="selectP1(this)"
+              data-hash="demo-tblogin"
+              data-src="./videos/osworld_thunderbird_15c3b339.mp4"
+              data-poster="./assets/posters/osworld_thunderbird_15c3b339.jpg"
+              data-title="Thunderbird Mail Login (OSWorld-Verified)"
+              data-c1="1.70&times; Speedup"
+              data-c2="40.47 s vs. 68.95 s"
+              data-c3="Score: 1.0 vs. 1.0">
+              Thunderbird Login <span class="tab-badge">1.70&times;</span>
+            </button>
+
+            <button class="tab-btn" id="tab-demo-vscode" onclick="selectP1(this)"
+              data-hash="demo-vscode"
+              data-src="./videos/osworld_vs_code_53ad5833.mp4"
+              data-poster="./assets/posters/osworld_vs_code_53ad5833.jpg"
+              data-title="VS Code Open Project (OSWorld-Verified)"
+              data-c1="1.51&times; Speedup"
+              data-c2="36.22 s vs. 54.65 s"
+              data-c3="Score: 1.0 vs. 1.0">
+              VS Code Open Project <span class="tab-badge">1.51&times;</span>
+            </button>
+          </div>
+
+          <div class="speed-controls" aria-label="Playback Speed">
+            <button class="speed-btn active" onclick="setRate('p1-video', 1.0, this)">1&times;</button>
+            <button class="speed-btn" onclick="setRate('p1-video', 1.5, this)">1.5&times;</button>
+            <button class="speed-btn" onclick="setRate('p1-video', 2.0, this)">2&times;</button>
+          </div>
+        </div>
+
+        <div class="video-viewport">
+          <video id="p1-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_l20.jpg">
+            <source id="p1-source" src="./videos/aim_trainer_l20_8gb.mp4" type="video/mp4">
+          </video>
+          <div class="video-hud">
+            <div class="hud-title" id="p1-title">Aim Trainer (30 Continuous Targets)</div>
+            <div class="hud-chips">
+              <span class="hud-chip mono" id="p1-c1">8.47&times; Speedup</span>
+              <span class="hud-chip mono" id="p1-c2">21.21 s vs. 179.60 s</span>
+              <span class="hud-chip mono" id="p1-c3">355 pts vs. 39 pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART II -->
+      <div class="cinema-card" id="demo-aim-rtx3070">
+        <div class="cinema-top">
+          <h3>Part II &mdash; Consumer Ampere GPU Platform (NVIDIA GeForce RTX 3070 8 GB)</h3>
+          <div class="hw-tag-row">
+            <span class="hw-pill em">RTX 3070 8 GB GDDR6</span>
+            <span class="hw-pill sk">16-Core AMD CPU</span>
+            <span class="hw-pill am">64 GB DDR4 DRAM</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="video-tabs">
+            <span class="tab-btn active" style="cursor:default;">Aim Trainer <span class="tab-badge">7.05&times;</span></span>
+          </div>
+          <div class="speed-controls" aria-label="Playback Speed">
+            <button class="speed-btn active" onclick="setRate('p2-video', 1.0, this)">1&times;</button>
+            <button class="speed-btn" onclick="setRate('p2-video', 1.5, this)">1.5&times;</button>
+            <button class="speed-btn" onclick="setRate('p2-video', 2.0, this)">2&times;</button>
+          </div>
+        </div>
+
+        <div class="video-viewport">
+          <video id="p2-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_rtx3070.jpg">
+            <source src="./videos/aim_trainer_rtx3070_8gb.mp4" type="video/mp4">
+          </video>
+          <div class="video-hud">
+            <div class="hud-title">Aim Trainer (30 Targets) on GeForce RTX 3070 8 GB</div>
+            <div class="hud-chips">
+              <span class="hud-chip mono">7.05&times; Speedup</span>
+              <span class="hud-chip mono">27.94 s vs. 197.07 s</span>
+              <span class="hud-chip mono">246 pts vs. 35 pts</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Results -->
+    <section id="benchmarks">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Evaluation</div>
+          <h2>Benchmark Accuracy &amp; Task Scores</h2>
+          <p>Evaluated across <strong>Skydive-Arena</strong> (full-duplex interactive games), <strong>OSWorld-Verified</strong> (multi-step Ubuntu desktop tasks), and <strong>OmniInteract</strong> (causal streaming audio-video interaction).</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <img src="./assets/benchmark_accuracy_overview.svg" alt="Benchmark Accuracy Overview" class="svg-full">
+        <div class="footnote">
+          <strong>*Cloud Full-GPU Reference:</strong> <em>FlashCUA</em> runs unconstrained on <strong>1&times; full NVIDIA H20 (96 GB VRAM, ~79.2 GB occupied, zero offloading)</strong>, whereas <strong>Skylet</strong> and <strong>NaiveOffloadCUA</strong> operate strictly within <strong>&le; 8 GB GPU VRAM, 12 CPU cores, and &le; 64 GB Host DRAM</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Explorer -->
+    <section id="how-it-works">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">System Design</div>
+          <h2>How Skylet Works</h2>
+          <p>Decoupling compute-dense vision &amp; attention on an 8 GB GPU from sparse MoE &amp; lookup tables in host memory via zero-copy co-execution.</p>
+        </div>
+        <a href="./technical-report.html" class="btn btn-emerald">Technical Report &rarr;</a>
+      </div>
+
+      <div class="explorer-card">
+        <div class="arch-hero-wrap">
+          <img src="./assets/arch_pipeline_v2.svg" alt="Skylet Heterogeneous On-Device Execution Architecture">
+        </div>
+
+        <div class="pillar-bar-wrap">
+          <div class="pillar-bar-label">Explore the 5 Core Mechanisms</div>
+          <div class="mech-tabs">
+            <button class="mech-btn active" onclick="selectMech(this)"
+              data-img="./assets/tr_fig1_density_split_v2.svg"
+              data-anchor="./technical-report.html#pillar1"
+              data-cap="Keep 100%-active vision &amp; attention on the 8 GB GPU; place sparse routed MoE &amp; lookup tables in host DRAM.">
+              <span class="mech-num">01</span> Asymmetric Split
+            </button>
+            <button class="mech-btn" onclick="selectMech(this)"
+              data-img="./assets/tr_fig2_uva_coexec_v2.svg"
+              data-anchor="./technical-report.html#pillar2"
+              data-cap="Zero-copy UVA pinned memory + Piecewise CUDA Graphs + GPU Hot-Expert Cache eliminate per-layer copy stalls.">
+              <span class="mech-num">02</span> Zero-Copy UVA &amp; Graphs
+            </button>
+            <button class="mech-btn" onclick="selectMech(this)"
+              data-img="./assets/tr_fig3_expert_union_v2.svg"
+              data-anchor="./technical-report.html#pillar3"
+              data-cap="Draft multiple tokens on GPU and merge their routed experts into a single deduplicated DRAM sweep.">
+              <span class="mech-num">03</span> MTP Expert-Union
+            </button>
+            <button class="mech-btn" onclick="selectMech(this)"
+              data-img="./assets/tr_fig4_adaptive_isa_v2.svg"
+              data-anchor="./technical-report.html#pillar4"
+              data-cap="Dual-track GPU kernels (Marlin W4A16 &amp; native FP8), single-binary 5-ISA CPU dispatch, and automatic DRAM guard.">
+              <span class="mech-num">04</span> Adaptive 5-ISA Engine
+            </button>
+            <button class="mech-btn" onclick="selectMech(this)"
+              data-img="./assets/tr_fig5_gating_preempt_v2.svg"
+              data-anchor="./technical-report.html#pillar5"
+              data-cap="Tile-delta visual gating skips static frames; &lt; 32 ms voice onset preempts stale actions immediately.">
+              <span class="mech-num">05</span> Visual &amp; Voice Preemption
+            </button>
+          </div>
+
+          <div class="mech-stage">
+            <img id="mech-img" src="./assets/tr_fig1_density_split_v2.svg" alt="Skylet Mechanism Diagram">
+            <div class="mech-footer">
+              <span id="mech-cap" style="font-size:0.88rem;color:var(--ink-body);font-weight:500;">Keep 100%-active vision &amp; attention on the 8 GB GPU; place sparse routed MoE &amp; lookup tables in host DRAM.</span>
+              <a id="mech-link" href="./technical-report.html#pillar1" class="btn btn-secondary" style="padding:7px 14px;font-size:0.82rem;">Read Section &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Hardware -->
+    <section id="hardware">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Compatibility</div>
+          <h2>Supported Hardware Series</h2>
+        </div>
+      </div>
+      <img src="./assets/supported_hardware_bento.svg" alt="Supported Hardware Series" class="svg-full" style="border-radius:24px;box-shadow:var(--shadow-sm);">
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Flight Plan</div>
+          <h2>Open-Source Roadmap</h2>
+        </div>
+      </div>
+      <picture class="roadmap-picture">
+        <source media="(max-width: 768px)" srcset="./assets/roadmap_mobile.svg">
+        <img src="./assets/roadmap_desktop.svg" alt="Skylet Flight Plan — Open-Source Roadmap" class="roadmap-svg">
+      </picture>
+    </section>
+
+    <!-- Quickstart -->
+    <section id="quickstart">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Get Started</div>
+          <h2>Quickstart</h2>
+        </div>
+      </div>
+
+      <div class="term-card">
+        <div class="term-bar">
+          <div class="term-dots"><span></span><span></span><span></span></div>
+          <button class="copy-btn" onclick="copyQuickstart(this)">Copy Commands</button>
+        </div>
+        <pre id="qs-code"><code># 1. Install environment &amp; compile native kernels
+git clone https://github.com/weihai-98/Skylet.git &amp;&amp; cd Skylet
+bash scripts/install.sh &amp;&amp; source activate_skylet.sh
+
+# 2. Download Qwen4-35B-A3B-FP8 (with safe tokenizer overlay) &amp; pack INT4 MoE
+python scripts/prepare_models.py --moe-dtype int4
+
+# 3. Start server (&le; 8 GB VRAM) &amp; run built-in Aim Trainer demo
+skylet serve --vram-limit-gb 8 --max-cores 12 --host-mem-limit-gb 64 --moe-dtype int4
+skylet demo aim-trainer --relay 127.0.0.1:9000</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="https://fact-lab.hkust.edu.hk/" target="_blank" rel="noopener noreferrer" class="footer-affil" title="Visit HKUST JC STEM Lab of Future Advanced Computing Technologies">
+        <img src="./assets/hkust_logo.svg" alt="The Hong Kong University of Science and Technology">
+        <span class="footer-affil-divider" aria-hidden="true"></span>
+        <img src="./assets/fact_lab_logo.svg" alt="JC STEM Lab of Future Advanced Computing Technologies">
+      </a>
+      <p>
+        <strong>Skylet: Your First Efficient On-Device Personal Computer-Use Agents</strong> &middot; Apache-2.0 License<br>
+        We thank <a href="https://github.com/Pranjal2041/FlashCUA">FlashCUA</a> and <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> for their inspiring open-source contributions and benchmarks.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      const nav = document.getElementById('nav-links');
+      const btn = document.getElementById('nav-toggle');
+      const openIcon = document.getElementById('nav-icon-open');
+      const closeIcon = document.getElementById('nav-icon-close');
+      const isOpen = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      openIcon.style.display = isOpen ? 'none' : 'block';
+      closeIcon.style.display = isOpen ? 'block' : 'none';
+    }
+    function closeMobileNav() {
+      const nav = document.getElementById('nav-links');
+      if (!nav || !nav.classList.contains('open')) return;
+      nav.classList.remove('open');
+      document.getElementById('nav-toggle').setAttribute('aria-expanded', 'false');
+      document.getElementById('nav-icon-open').style.display = 'block';
+      document.getElementById('nav-icon-close').style.display = 'none';
+    }
+    document.addEventListener('click', (e) => {
+      const topnav = document.querySelector('.topnav');
+      if (topnav && !topnav.contains(e.target)) closeMobileNav();
+    });
+
+    function selectP1(btn, autoPlay = true) {
+      document.querySelectorAll('#part1-stage .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const v = document.getElementById('p1-video');
+      const s = document.getElementById('p1-source');
+      s.src = btn.dataset.src;
+      v.poster = btn.dataset.poster;
+      v.load();
+      if (autoPlay) v.play().catch(() => {});
+      document.getElementById('p1-title').innerHTML = btn.dataset.title;
+      document.getElementById('p1-c1').innerHTML = btn.dataset.c1;
+      document.getElementById('p1-c2').innerHTML = btn.dataset.c2;
+      document.getElementById('p1-c3').innerHTML = btn.dataset.c3;
+      if (btn.dataset.hash) {
+        history.replaceState(null, '', '#' + btn.dataset.hash);
+      }
+    }
+
+    function setRate(vidId, rate, btn) {
+      const v = document.getElementById(vidId);
+      if (v) v.playbackRate = rate;
+      btn.parentElement.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function toggleTheaterMode(btn) {
+      const c = document.getElementById('main-container');
+      c.classList.toggle('theater-wide');
+      btn.innerHTML = c.classList.contains('theater-wide') ? '&#8596; Standard Width' : '&#8596; Theater Width';
+    }
+
+    function selectMech(btn) {
+      document.querySelectorAll('.mech-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('mech-img').src = btn.dataset.img;
+      document.getElementById('mech-cap').innerHTML = btn.dataset.cap;
+      document.getElementById('mech-link').href = btn.dataset.anchor;
+    }
+
+    function copyQuickstart(btn) {
+      const text = document.getElementById('qs-code').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = 'Copied ✓';
+        setTimeout(() => { btn.innerText = old; }, 1600);
+      });
+    }
+
+    function handleDeepLink() {
+      const h = (window.location.hash || '').replace(/^#/, '');
+      if (!h) return;
+      if (h === 'demo-aim-rtx3070') {
+        const el = document.getElementById('demo-aim-rtx3070');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const v2 = document.getElementById('p2-video');
+        if (v2) v2.play().catch(() => {});
+        return;
+      }
+      const tab = document.getElementById('tab-' + h);
+      if (tab) {
+        const drawer = tab.closest('details');
+        if (drawer) drawer.open = true;
+        selectP1(tab, true);
+        document.getElementById('part1-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', handleDeepLink);
+    window.addEventListener('hashchange', handleDeepLink);
+  </script>
+</body>
+</html>
