@@ -97,7 +97,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 17px;
       flex-wrap: wrap;
     }
     .nav-links a {
@@ -144,7 +144,7 @@
       border-color: var(--emerald);
       color: var(--emerald-dark);
     }
-    @media (max-width: 880px) {
+    @media (max-width: 930px) {
       .topnav {
         padding: 0 14px;
       }
@@ -388,6 +388,232 @@
       font-size: 0.96rem;
       max-width: 680px;
       margin-top: 4px;
+    }
+
+    /* Model Switcher Segmented Tabs (Demos) */
+    .model-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: #EDF2F7;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .model-tab {
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+    .model-tab:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .model-tab.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .model-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.45;
+      transition: opacity 0.16s ease, box-shadow 0.16s ease;
+    }
+    .model-dot.em { background: var(--emerald); }
+    .model-dot.sk { background: var(--sky); }
+    .model-tab.active .model-dot { opacity: 1; }
+    .model-tab.active .model-dot.em { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16); }
+    .model-tab.active .model-dot.sk { box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16); }
+    .model-tab-vram {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(100, 116, 139, 0.11);
+      color: var(--ink-muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .model-tab.active .model-tab-vram.em {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border-color: var(--emerald-border);
+    }
+    .model-tab.active .model-tab-vram.sk {
+      background: var(--sky-soft);
+      color: #0369A1;
+      border-color: var(--sky-border);
+    }
+    @media (max-width: 640px) {
+      .model-switcher {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+      .model-tab {
+        justify-content: space-between;
+        text-align: left;
+        padding: 10px 13px;
+        font-size: 0.85rem;
+        width: 100%;
+      }
+    }
+
+    /* Supported Models List */
+    .models-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .model-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+    }
+    .model-item:last-child { border-bottom: none; }
+    .model-item:hover { background-color: #FAFDFE; }
+    .model-main {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-width: 0;
+    }
+    .model-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .model-icon.em {
+      background: var(--emerald-soft);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+    .model-icon.sk {
+      background: var(--sky-soft);
+      color: #0369A1;
+      border: 1px solid var(--sky-border);
+    }
+    .model-title-group { min-width: 0; }
+    .model-name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .model-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.015em;
+      transition: color 0.15s ease;
+    }
+    .model-name:hover { color: var(--sky); }
+    .ext-arrow {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-left: 1px;
+    }
+    .model-arch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--ink-body);
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .model-role {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .model-specs {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .model-quant-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-body);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: 999px;
+      text-align: center;
+    }
+    .model-cli-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #E2E8F0;
+      background: #0F172A;
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    @media (min-width: 821px) {
+      .model-specs .hw-pill { min-width: 106px; justify-content: center; }
+      .model-specs .model-quant-pill { min-width: 126px; }
+      .model-specs .model-cli-pill { min-width: 172px; }
+    }
+    @media (max-width: 820px) {
+      .model-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 18px;
+        gap: 12px;
+      }
+      .model-main {
+        align-items: flex-start;
+      }
+      .model-icon {
+        margin-top: 2px;
+      }
+      .model-specs {
+        padding-left: 55px;
+      }
+    }
+    @media (max-width: 520px) {
+      .model-specs {
+        padding-left: 0;
+      }
     }
 
     /* Cinema Showcase Card */
@@ -776,6 +1002,7 @@
         <a href="#demo-gallery" onclick="closeMobileNav()">Demos</a>
         <a href="#benchmarks" onclick="closeMobileNav()">Benchmarks</a>
         <a href="#how-it-works" onclick="closeMobileNav()">Architecture</a>
+        <a href="#models" onclick="closeMobileNav()">Models</a>
         <a href="#hardware" onclick="closeMobileNav()">Hardware</a>
         <a href="#roadmap" onclick="closeMobileNav()">Roadmap</a>
         <a href="#quickstart" onclick="closeMobileNav()">Quickstart</a>
@@ -837,162 +1064,285 @@
       </div>
     </section>
 
-    <!-- Two-Platform Interactive Video Gallery -->
+    <!-- Model-Tabbed Interactive Video Gallery -->
     <section id="demo-gallery">
-      <div class="section-head">
+      <div class="section-head" style="margin-bottom:14px;">
         <div>
           <div class="section-kicker">Side-by-Side Comparison</div>
           <h2>Demos</h2>
-          <p>Authentic 1&times; real-time head-to-head races comparing <strong>Skylet</strong> against <strong>NaiveOffloadCUA (INT4)</strong> under identical hardware caps.</p>
         </div>
         <button class="btn btn-secondary" style="padding:8px 14px;font-size:0.82rem;" onclick="toggleTheaterMode(this)">&#8596; Theater Width</button>
       </div>
 
-      <!-- PART I -->
-      <div class="cinema-card" id="part1-stage">
-        <div class="cinema-top">
-          <h3>Part I &mdash; Constrained 8 GB Platform (NVIDIA L20 Capped)</h3>
-          <div class="hw-tag-row">
-            <span class="hw-pill em">&le; 8 GB VRAM</span>
-            <span class="hw-pill sk">12 CPU Cores</span>
-            <span class="hw-pill am">&le; 64 GB DRAM</span>
+      <div class="model-switcher" role="tablist" aria-label="Select Agent Model">
+        <button class="model-tab active" id="mtab-qwen4" role="tab" aria-selected="true" aria-controls="model-panel-qwen4" onclick="selectDemoModel('qwen4')">
+          <span style="display:inline-flex;align-items:center;gap:9px;">
+            <span class="model-dot em" aria-hidden="true"></span>
+            <span>Qwen4-35B-A3B</span>
+          </span>
+          <span class="model-tab-vram em">&le; 8 GB VRAM</span>
+        </button>
+        <button class="model-tab" id="mtab-guiowl" role="tab" aria-selected="false" aria-controls="model-panel-guiowl" onclick="selectDemoModel('guiowl')">
+          <span style="display:inline-flex;align-items:center;gap:9px;">
+            <span class="model-dot sk" aria-hidden="true"></span>
+            <span>GUI-Owl-1.5-8B-Instruct</span>
+          </span>
+          <span class="model-tab-vram sk">&le; 4 GB VRAM</span>
+        </button>
+      </div>
+
+      <!-- MODEL 1: Qwen4-35B-A3B (<= 8 GB VRAM) -->
+      <div id="model-panel-qwen4" role="tabpanel" aria-labelledby="mtab-qwen4">
+        <!-- PART I -->
+        <div class="cinema-card" id="part1-stage">
+          <div class="cinema-top">
+            <h3>Part I &mdash; Constrained 8 GB Platform (NVIDIA L20 Capped)</h3>
+            <div class="hw-tag-row">
+              <span class="hw-pill em">&le; 8 GB VRAM</span>
+              <span class="hw-pill sk">12 CPU Cores</span>
+              <span class="hw-pill am">&le; 64 GB DRAM</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="video-tabs">
+              <button class="tab-btn active" id="tab-demo-aim-l20" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-aim-l20"
+                data-src="./videos/aim_trainer_l20_8gb.mp4"
+                data-poster="./assets/posters/aim_trainer_l20.jpg"
+                data-title="Aim Trainer (30 Continuous Targets)"
+                data-c1="8.47&times; Speedup"
+                data-c2="21.21 s vs. 179.60 s"
+                data-c3="355 pts vs. 39 pts">
+                Aim Trainer <span class="tab-badge">8.47&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-forcequit" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-forcequit"
+                data-src="./videos/osworld_multi_apps_2b9493d7.mp4"
+                data-poster="./assets/posters/osworld_multi_apps_2b9493d7.jpg"
+                data-title="Force-Quit Frozen Application (OSWorld-Verified)"
+                data-c1="4.38&times; Speedup"
+                data-c2="38.24 s vs. 167.54 s"
+                data-c3="Score: 1.0 vs. 0.0">
+                Force-Quit Frozen App <span class="tab-badge">4.38&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-vlc" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-vlc"
+                data-src="./videos/osworld_vlc_59f21cfb.mp4"
+                data-poster="./assets/posters/osworld_vlc_59f21cfb.jpg"
+                data-title="VLC Desktop Video Control (OSWorld-Verified)"
+                data-c1="3.88&times; Speedup"
+                data-c2="41.25 s vs. 160.25 s"
+                data-c3="Score: 1.0 vs. 0.0">
+                VLC Media Control <span class="tab-badge">3.88&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-multiapps" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-multiapps"
+                data-src="./videos/osworld_multi_apps_716a6079.mp4"
+                data-poster="./assets/posters/osworld_multi_apps_716a6079.jpg"
+                data-title="Multi-App File Search &amp; Workflow (OSWorld-Verified)"
+                data-c1="2.81&times; Speedup"
+                data-c2="61.05 s vs. 171.43 s"
+                data-c3="Score: 1.0 vs. 0.0">
+                Multi-App File Workflow <span class="tab-badge">2.81&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-thunderbird" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-thunderbird"
+                data-src="./videos/osworld_thunderbird_dfac9ee8.mp4"
+                data-poster="./assets/posters/osworld_thunderbird_dfac9ee8.jpg"
+                data-title="Thunderbird Account Setup (OSWorld-Verified)"
+                data-c1="2.26&times; Speedup"
+                data-c2="33.76 s vs. 76.20 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                Thunderbird Account Setup <span class="tab-badge">2.26&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-tblogin" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-tblogin"
+                data-src="./videos/osworld_thunderbird_15c3b339.mp4"
+                data-poster="./assets/posters/osworld_thunderbird_15c3b339.jpg"
+                data-title="Thunderbird Mail Login (OSWorld-Verified)"
+                data-c1="1.70&times; Speedup"
+                data-c2="40.47 s vs. 68.95 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                Thunderbird Login <span class="tab-badge">1.70&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-vscode" onclick="selectVideoTab('part1-stage', 'p1', this)"
+                data-hash="demo-vscode"
+                data-src="./videos/osworld_vs_code_53ad5833.mp4"
+                data-poster="./assets/posters/osworld_vs_code_53ad5833.jpg"
+                data-title="VS Code Open Project (OSWorld-Verified)"
+                data-c1="1.51&times; Speedup"
+                data-c2="36.22 s vs. 54.65 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                VS Code Open Project <span class="tab-badge">1.51&times;</span>
+              </button>
+            </div>
+
+            <div class="speed-controls" aria-label="Playback Speed">
+              <button class="speed-btn active" onclick="setRate('p1-video', 1.0, this)">1&times;</button>
+              <button class="speed-btn" onclick="setRate('p1-video', 1.5, this)">1.5&times;</button>
+              <button class="speed-btn" onclick="setRate('p1-video', 2.0, this)">2&times;</button>
+            </div>
+          </div>
+
+          <div class="video-viewport">
+            <video id="p1-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_l20.jpg">
+              <source id="p1-source" src="./videos/aim_trainer_l20_8gb.mp4" type="video/mp4">
+            </video>
+            <div class="video-hud">
+              <div class="hud-title" id="p1-title">Aim Trainer (30 Continuous Targets)</div>
+              <div class="hud-chips">
+                <span class="hud-chip mono" id="p1-c1">8.47&times; Speedup</span>
+                <span class="hud-chip mono" id="p1-c2">21.21 s vs. 179.60 s</span>
+                <span class="hud-chip mono" id="p1-c3">355 pts vs. 39 pts</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="controls-row">
-          <div class="video-tabs">
-            <button class="tab-btn active" id="tab-demo-aim-l20" onclick="selectP1(this)"
-              data-hash="demo-aim-l20"
-              data-src="./videos/aim_trainer_l20_8gb.mp4"
-              data-poster="./assets/posters/aim_trainer_l20.jpg"
-              data-title="Aim Trainer (30 Continuous Targets)"
-              data-c1="8.47&times; Speedup"
-              data-c2="21.21 s vs. 179.60 s"
-              data-c3="355 pts vs. 39 pts">
-              Aim Trainer <span class="tab-badge">8.47&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-forcequit" onclick="selectP1(this)"
-              data-hash="demo-forcequit"
-              data-src="./videos/osworld_multi_apps_2b9493d7.mp4"
-              data-poster="./assets/posters/osworld_multi_apps_2b9493d7.jpg"
-              data-title="Force-Quit Frozen Application (OSWorld-Verified)"
-              data-c1="4.38&times; Speedup"
-              data-c2="38.24 s vs. 167.54 s"
-              data-c3="Score: 1.0 vs. 0.0">
-              Force-Quit Frozen App <span class="tab-badge">4.38&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-vlc" onclick="selectP1(this)"
-              data-hash="demo-vlc"
-              data-src="./videos/osworld_vlc_59f21cfb.mp4"
-              data-poster="./assets/posters/osworld_vlc_59f21cfb.jpg"
-              data-title="VLC Desktop Video Control (OSWorld-Verified)"
-              data-c1="3.88&times; Speedup"
-              data-c2="41.25 s vs. 160.25 s"
-              data-c3="Score: 1.0 vs. 0.0">
-              VLC Media Control <span class="tab-badge">3.88&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-multiapps" onclick="selectP1(this)"
-              data-hash="demo-multiapps"
-              data-src="./videos/osworld_multi_apps_716a6079.mp4"
-              data-poster="./assets/posters/osworld_multi_apps_716a6079.jpg"
-              data-title="Multi-App File Search &amp; Workflow (OSWorld-Verified)"
-              data-c1="2.81&times; Speedup"
-              data-c2="61.05 s vs. 171.43 s"
-              data-c3="Score: 1.0 vs. 0.0">
-              Multi-App File Workflow <span class="tab-badge">2.81&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-thunderbird" onclick="selectP1(this)"
-              data-hash="demo-thunderbird"
-              data-src="./videos/osworld_thunderbird_dfac9ee8.mp4"
-              data-poster="./assets/posters/osworld_thunderbird_dfac9ee8.jpg"
-              data-title="Thunderbird Account Setup (OSWorld-Verified)"
-              data-c1="2.26&times; Speedup"
-              data-c2="33.76 s vs. 76.20 s"
-              data-c3="Score: 1.0 vs. 1.0">
-              Thunderbird Account Setup <span class="tab-badge">2.26&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-tblogin" onclick="selectP1(this)"
-              data-hash="demo-tblogin"
-              data-src="./videos/osworld_thunderbird_15c3b339.mp4"
-              data-poster="./assets/posters/osworld_thunderbird_15c3b339.jpg"
-              data-title="Thunderbird Mail Login (OSWorld-Verified)"
-              data-c1="1.70&times; Speedup"
-              data-c2="40.47 s vs. 68.95 s"
-              data-c3="Score: 1.0 vs. 1.0">
-              Thunderbird Login <span class="tab-badge">1.70&times;</span>
-            </button>
-
-            <button class="tab-btn" id="tab-demo-vscode" onclick="selectP1(this)"
-              data-hash="demo-vscode"
-              data-src="./videos/osworld_vs_code_53ad5833.mp4"
-              data-poster="./assets/posters/osworld_vs_code_53ad5833.jpg"
-              data-title="VS Code Open Project (OSWorld-Verified)"
-              data-c1="1.51&times; Speedup"
-              data-c2="36.22 s vs. 54.65 s"
-              data-c3="Score: 1.0 vs. 1.0">
-              VS Code Open Project <span class="tab-badge">1.51&times;</span>
-            </button>
+        <!-- PART II -->
+        <div class="cinema-card" id="demo-aim-rtx3070" style="margin-bottom:0;">
+          <div class="cinema-top">
+            <h3>Part II &mdash; Consumer Ampere GPU Platform (NVIDIA GeForce RTX 3070 8 GB)</h3>
+            <div class="hw-tag-row">
+              <span class="hw-pill em">RTX 3070 8 GB GDDR6</span>
+              <span class="hw-pill sk">16-Core AMD CPU</span>
+              <span class="hw-pill am">64 GB DDR4 DRAM</span>
+            </div>
           </div>
 
-          <div class="speed-controls" aria-label="Playback Speed">
-            <button class="speed-btn active" onclick="setRate('p1-video', 1.0, this)">1&times;</button>
-            <button class="speed-btn" onclick="setRate('p1-video', 1.5, this)">1.5&times;</button>
-            <button class="speed-btn" onclick="setRate('p1-video', 2.0, this)">2&times;</button>
+          <div class="controls-row">
+            <div class="video-tabs">
+              <span class="tab-btn active" style="cursor:default;">Aim Trainer <span class="tab-badge">7.05&times;</span></span>
+            </div>
+            <div class="speed-controls" aria-label="Playback Speed">
+              <button class="speed-btn active" onclick="setRate('p2-video', 1.0, this)">1&times;</button>
+              <button class="speed-btn" onclick="setRate('p2-video', 1.5, this)">1.5&times;</button>
+              <button class="speed-btn" onclick="setRate('p2-video', 2.0, this)">2&times;</button>
+            </div>
           </div>
-        </div>
 
-        <div class="video-viewport">
-          <video id="p1-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_l20.jpg">
-            <source id="p1-source" src="./videos/aim_trainer_l20_8gb.mp4" type="video/mp4">
-          </video>
-          <div class="video-hud">
-            <div class="hud-title" id="p1-title">Aim Trainer (30 Continuous Targets)</div>
-            <div class="hud-chips">
-              <span class="hud-chip mono" id="p1-c1">8.47&times; Speedup</span>
-              <span class="hud-chip mono" id="p1-c2">21.21 s vs. 179.60 s</span>
-              <span class="hud-chip mono" id="p1-c3">355 pts vs. 39 pts</span>
+          <div class="video-viewport">
+            <video id="p2-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_rtx3070.jpg">
+              <source src="./videos/aim_trainer_rtx3070_8gb.mp4" type="video/mp4">
+            </video>
+            <div class="video-hud">
+              <div class="hud-title">Aim Trainer (30 Targets) on GeForce RTX 3070 8 GB</div>
+              <div class="hud-chips">
+                <span class="hud-chip mono">7.05&times; Speedup</span>
+                <span class="hud-chip mono">27.94 s vs. 197.07 s</span>
+                <span class="hud-chip mono">246 pts vs. 35 pts</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PART II -->
-      <div class="cinema-card" id="demo-aim-rtx3070">
-        <div class="cinema-top">
-          <h3>Part II &mdash; Consumer Ampere GPU Platform (NVIDIA GeForce RTX 3070 8 GB)</h3>
-          <div class="hw-tag-row">
-            <span class="hw-pill em">RTX 3070 8 GB GDDR6</span>
-            <span class="hw-pill sk">16-Core AMD CPU</span>
-            <span class="hw-pill am">64 GB DDR4 DRAM</span>
+      <!-- MODEL 2: GUI-Owl-1.5-8B-Instruct (<= 4 GB VRAM) -->
+      <div id="model-panel-guiowl" role="tabpanel" aria-labelledby="mtab-guiowl" style="display:none;">
+        <div class="cinema-card" id="guiowl-stage" style="margin-bottom:0;">
+          <div class="cinema-top">
+            <h3>Constrained 4 GB Platform &mdash; GUI-Owl-1.5-8B-Instruct</h3>
+            <div class="hw-tag-row">
+              <span class="hw-pill em">&le; 4 GB VRAM</span>
+              <span class="hw-pill sk">12 CPU Cores</span>
+              <span class="hw-pill am">&le; 64 GB DRAM</span>
+            </div>
           </div>
-        </div>
 
-        <div class="controls-row">
-          <div class="video-tabs">
-            <span class="tab-btn active" style="cursor:default;">Aim Trainer <span class="tab-badge">7.05&times;</span></span>
-          </div>
-          <div class="speed-controls" aria-label="Playback Speed">
-            <button class="speed-btn active" onclick="setRate('p2-video', 1.0, this)">1&times;</button>
-            <button class="speed-btn" onclick="setRate('p2-video', 1.5, this)">1.5&times;</button>
-            <button class="speed-btn" onclick="setRate('p2-video', 2.0, this)">2&times;</button>
-          </div>
-        </div>
+          <div class="controls-row">
+            <div class="video-tabs">
+              <button class="tab-btn active" id="tab-demo-guiowl-aim" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-aim"
+                data-src="./videos/gui_owl_aim_trainer_4gb.mp4"
+                data-poster="./assets/posters/gui_owl_aim_trainer_4gb.jpg"
+                data-title="Aim Trainer (30 Targets)"
+                data-c1="4.26&times; Speedup"
+                data-c2="73.35 s vs. 312.46 s"
+                data-c3="93 pts vs. 22 pts">
+                Aim Trainer <span class="tab-badge">4.26&times;</span>
+              </button>
 
-        <div class="video-viewport">
-          <video id="p2-video" controls playsinline preload="metadata" poster="./assets/posters/aim_trainer_rtx3070.jpg">
-            <source src="./videos/aim_trainer_rtx3070_8gb.mp4" type="video/mp4">
-          </video>
-          <div class="video-hud">
-            <div class="hud-title">Aim Trainer (30 Targets) on GeForce RTX 3070 8 GB</div>
-            <div class="hud-chips">
-              <span class="hud-chip mono">7.05&times; Speedup</span>
-              <span class="hud-chip mono">27.94 s vs. 197.07 s</span>
-              <span class="hud-chip mono">246 pts vs. 35 pts</span>
+              <button class="tab-btn" id="tab-demo-guiowl-conda" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-conda"
+                data-src="./videos/gui_owl_osworld_multi_apps_48d05431.mp4"
+                data-poster="./assets/posters/gui_owl_osworld_multi_apps_48d05431.jpg"
+                data-title="Fix Conda PATH (OSWorld-Verified)"
+                data-c1="4.10&times; Speedup"
+                data-c2="67.75 s vs. 277.59 s"
+                data-c3="Score: 1.0 vs. 0.0">
+                Fix Conda PATH <span class="tab-badge">4.10&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-guiowl-calc" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-calc"
+                data-src="./videos/gui_owl_osworld_calc_357ef137.mp4"
+                data-poster="./assets/posters/gui_owl_osworld_calc_357ef137.jpg"
+                data-title="Calc Payroll Formula (OSWorld-Verified)"
+                data-c1="3.11&times; Speedup"
+                data-c2="59.54 s vs. 185.46 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                Calc Payroll Formula <span class="tab-badge">3.11&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-guiowl-vlc" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-vlc"
+                data-src="./videos/gui_owl_osworld_vlc_59f21cfb.mp4"
+                data-poster="./assets/posters/gui_owl_osworld_vlc_59f21cfb.jpg"
+                data-title="VLC Desktop Video (OSWorld-Verified)"
+                data-c1="2.94&times; Speedup"
+                data-c2="42.41 s vs. 124.64 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                VLC Desktop Video <span class="tab-badge">2.94&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-guiowl-vlcmp3" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-vlcmp3"
+                data-src="./videos/gui_owl_osworld_vlc_8f080098.mp4"
+                data-poster="./assets/posters/gui_owl_osworld_vlc_8f080098.jpg"
+                data-title="VLC Video to MP3 (OSWorld-Verified)"
+                data-c1="2.79&times; Speedup"
+                data-c2="59.67 s vs. 166.74 s"
+                data-c3="Score: 0.99 vs. 0.99">
+                VLC Video to MP3 <span class="tab-badge">2.79&times;</span>
+              </button>
+
+              <button class="tab-btn" id="tab-demo-guiowl-vscode" onclick="selectVideoTab('guiowl-stage', 'g1', this)"
+                data-hash="demo-guiowl-vscode"
+                data-src="./videos/gui_owl_osworld_multi_apps_510f64c8.mp4"
+                data-poster="./assets/posters/gui_owl_osworld_multi_apps_510f64c8.jpg"
+                data-title="Launch VS Code CLI (OSWorld-Verified)"
+                data-c1="2.71&times; Speedup"
+                data-c2="34.35 s vs. 93.05 s"
+                data-c3="Score: 1.0 vs. 1.0">
+                Launch VS Code CLI <span class="tab-badge">2.71&times;</span>
+              </button>
+            </div>
+
+            <div class="speed-controls" aria-label="Playback Speed">
+              <button class="speed-btn active" onclick="setRate('g1-video', 1.0, this)">1&times;</button>
+              <button class="speed-btn" onclick="setRate('g1-video', 1.5, this)">1.5&times;</button>
+              <button class="speed-btn" onclick="setRate('g1-video', 2.0, this)">2&times;</button>
+            </div>
+          </div>
+
+          <div class="video-viewport">
+            <video id="g1-video" controls playsinline preload="metadata" poster="./assets/posters/gui_owl_aim_trainer_4gb.jpg">
+              <source id="g1-source" src="./videos/gui_owl_aim_trainer_4gb.mp4" type="video/mp4">
+            </video>
+            <div class="video-hud">
+              <div class="hud-title" id="g1-title">Aim Trainer (30 Targets)</div>
+              <div class="hud-chips">
+                <span class="hud-chip mono" id="g1-c1">4.26&times; Speedup</span>
+                <span class="hud-chip mono" id="g1-c2">73.35 s vs. 312.46 s</span>
+                <span class="hud-chip mono" id="g1-c3">93 pts vs. 22 pts</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1079,6 +1429,89 @@
       </div>
     </section>
 
+    <!-- Supported Models -->
+    <section id="models">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Model Zoo</div>
+          <h2>Supported Models</h2>
+        </div>
+      </div>
+
+      <div class="models-list" role="list">
+        <div class="model-item" role="listitem">
+          <div class="model-main">
+            <span class="model-icon em" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/>
+                <path d="M8.3 11L15.7 7.2"/><path d="M8.3 13L15.7 16.8"/>
+              </svg>
+            </span>
+            <div class="model-title-group">
+              <div class="model-name-row">
+                <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8" target="_blank" rel="noopener noreferrer" class="model-name">Qwen4-35B-A3B <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                <span class="model-arch-tag">35B MoE &middot; 3B Active</span>
+              </div>
+              <div class="model-role">Full-duplex GUI &amp; live voice barge-in agent</div>
+            </div>
+          </div>
+          <div class="model-specs">
+            <span class="hw-pill em">&ge; 8 GB VRAM</span>
+            <span class="model-quant-pill">INT4 / FP8 MoE</span>
+            <code class="model-cli-pill">skylet serve</code>
+          </div>
+        </div>
+
+        <div class="model-item" role="listitem">
+          <div class="model-main">
+            <span class="model-icon sk" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                <polyline points="3 13 12 18 21 13"/>
+                <polyline points="3 17.5 12 22.5 21 17.5"/>
+              </svg>
+            </span>
+            <div class="model-title-group">
+              <div class="model-name-row">
+                <a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct" target="_blank" rel="noopener noreferrer" class="model-name">GUI-Owl-1.5-8B-Instruct <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                <span class="model-arch-tag">8B Dense VLM</span>
+              </div>
+              <div class="model-role">Fast direct-action GUI agent</div>
+            </div>
+          </div>
+          <div class="model-specs">
+            <span class="hw-pill sk">&ge; 4 GB VRAM</span>
+            <span class="model-quant-pill">FP8 / W8A16</span>
+            <code class="model-cli-pill">skylet serve-openai</code>
+          </div>
+        </div>
+
+        <div class="model-item" role="listitem">
+          <div class="model-main">
+            <span class="model-icon sk" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 3 21 8 12 13 3 8 12 3"/>
+                <polyline points="3 13 12 18 21 13"/>
+                <polyline points="3 17.5 12 22.5 21 17.5"/>
+              </svg>
+            </span>
+            <div class="model-title-group">
+              <div class="model-name-row">
+                <a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Think" target="_blank" rel="noopener noreferrer" class="model-name">GUI-Owl-1.5-8B-Think <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                <span class="model-arch-tag">8B Dense VLM</span>
+              </div>
+              <div class="model-role">Reasoning-enhanced GUI planning agent</div>
+            </div>
+          </div>
+          <div class="model-specs">
+            <span class="hw-pill sk">&ge; 4 GB VRAM</span>
+            <span class="model-quant-pill">FP8 / W8A16</span>
+            <code class="model-cli-pill">skylet serve-openai</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Supported Hardware -->
     <section id="hardware">
       <div class="section-head">
@@ -1127,7 +1560,11 @@ python scripts/prepare_models.py --moe-dtype int4
 
 # 3. Start server (&le; 8 GB VRAM) &amp; run built-in Aim Trainer demo
 skylet serve --vram-limit-gb 8 --max-cores 12 --host-mem-limit-gb 64 --moe-dtype int4
-skylet demo aim-trainer --relay 127.0.0.1:9000</code></pre>
+skylet demo aim-trainer --relay 127.0.0.1:9000
+
+# Optional: Dense VLM mode (&le; 4 GB VRAM) for GUI-Owl-1.5-8B-Instruct / GUI-Owl-1.5-8B-Think
+python scripts/prepare_models.py --model-family gui-owl-8b-instruct
+skylet serve-openai --vram-limit-gb 4 --max-cores 12 --host-mem-limit-gb 64</code></pre>
       </div>
     </section>
   </main>
@@ -1170,19 +1607,47 @@ skylet demo aim-trainer --relay 127.0.0.1:9000</code></pre>
       if (topnav && !topnav.contains(e.target)) closeMobileNav();
     });
 
-    function selectP1(btn, autoPlay = true) {
-      document.querySelectorAll('#part1-stage .tab-btn').forEach(b => b.classList.remove('active'));
+    function selectDemoModel(modelKey, updateHash = false) {
+      const isGuiOwl = modelKey === 'guiowl';
+      const tabQ = document.getElementById('mtab-qwen4');
+      const tabG = document.getElementById('mtab-guiowl');
+      const panelQ = document.getElementById('model-panel-qwen4');
+      const panelG = document.getElementById('model-panel-guiowl');
+
+      tabQ.classList.toggle('active', !isGuiOwl);
+      tabQ.setAttribute('aria-selected', !isGuiOwl ? 'true' : 'false');
+      tabG.classList.toggle('active', isGuiOwl);
+      tabG.setAttribute('aria-selected', isGuiOwl ? 'true' : 'false');
+
+      panelQ.style.display = isGuiOwl ? 'none' : 'block';
+      panelG.style.display = isGuiOwl ? 'block' : 'none';
+
+      ['p1-video', 'p2-video', 'g1-video'].forEach(id => {
+        const v = document.getElementById(id);
+        if (v && !v.paused) v.pause();
+      });
+
+      if (updateHash) {
+        const activeBtn = document.querySelector((isGuiOwl ? '#guiowl-stage' : '#part1-stage') + ' .tab-btn.active');
+        if (activeBtn && activeBtn.dataset.hash) {
+          history.replaceState(null, '', '#' + activeBtn.dataset.hash);
+        }
+      }
+    }
+
+    function selectVideoTab(stageId, prefix, btn, autoPlay = true) {
+      document.querySelectorAll('#' + stageId + ' .tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const v = document.getElementById('p1-video');
-      const s = document.getElementById('p1-source');
+      const v = document.getElementById(prefix + '-video');
+      const s = document.getElementById(prefix + '-source');
       s.src = btn.dataset.src;
       v.poster = btn.dataset.poster;
       v.load();
       if (autoPlay) v.play().catch(() => {});
-      document.getElementById('p1-title').innerHTML = btn.dataset.title;
-      document.getElementById('p1-c1').innerHTML = btn.dataset.c1;
-      document.getElementById('p1-c2').innerHTML = btn.dataset.c2;
-      document.getElementById('p1-c3').innerHTML = btn.dataset.c3;
+      document.getElementById(prefix + '-title').innerHTML = btn.dataset.title;
+      document.getElementById(prefix + '-c1').innerHTML = btn.dataset.c1;
+      document.getElementById(prefix + '-c2').innerHTML = btn.dataset.c2;
+      document.getElementById(prefix + '-c3').innerHTML = btn.dataset.c3;
       if (btn.dataset.hash) {
         history.replaceState(null, '', '#' + btn.dataset.hash);
       }
@@ -1219,9 +1684,16 @@ skylet demo aim-trainer --relay 127.0.0.1:9000</code></pre>
     }
 
     function handleDeepLink() {
-      const h = (window.location.hash || '').replace(/^#/, '');
+      let h = (window.location.hash || '').replace(/^#/, '');
       if (!h) return;
+      if (h === 'demo-thunderbird-login') h = 'demo-tblogin';
+      if (h === 'demo-guiowl') {
+        selectDemoModel('guiowl', false);
+        document.getElementById('demo-gallery').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       if (h === 'demo-aim-rtx3070') {
+        selectDemoModel('qwen4', false);
         const el = document.getElementById('demo-aim-rtx3070');
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
         const v2 = document.getElementById('p2-video');
@@ -1230,10 +1702,12 @@ skylet demo aim-trainer --relay 127.0.0.1:9000</code></pre>
       }
       const tab = document.getElementById('tab-' + h);
       if (tab) {
-        const drawer = tab.closest('details');
-        if (drawer) drawer.open = true;
-        selectP1(tab, true);
-        document.getElementById('part1-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const isGuiOwl = h.startsWith('demo-guiowl-');
+        selectDemoModel(isGuiOwl ? 'guiowl' : 'qwen4', false);
+        const stageId = isGuiOwl ? 'guiowl-stage' : 'part1-stage';
+        const prefix = isGuiOwl ? 'g1' : 'p1';
+        selectVideoTab(stageId, prefix, tab, true);
+        document.getElementById(stageId).scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
