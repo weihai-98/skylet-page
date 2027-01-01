@@ -590,7 +590,7 @@
       text-align: center;
     }
     @media (min-width: 821px) {
-      .model-specs .hw-pill { min-width: 106px; justify-content: center; }
+      .model-specs .hw-pill { min-width: 124px; justify-content: center; }
       .model-specs .model-cli-pill { min-width: 172px; }
     }
     @media (max-width: 820px) {
@@ -1472,18 +1472,14 @@
             </span>
             <div class="model-title-group">
               <div class="model-name-row">
-                <span class="model-name-group">
-                  <a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Instruct" target="_blank" rel="noopener noreferrer" class="model-name">GUI-Owl-1.5-8B-Instruct <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
-                  <span class="model-sep" aria-hidden="true">/</span>
-                  <a href="https://huggingface.co/mPLUG/GUI-Owl-1.5-8B-Think" target="_blank" rel="noopener noreferrer" class="model-name">Think <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
-                </span>
-                <span class="model-arch-tag">8B Dense VLM</span>
+                <a href="https://huggingface.co/models?search=mPLUG%2FGUI-Owl-1.5" target="_blank" rel="noopener noreferrer" class="model-name">GUI-Owl-1.5 Series <span class="ext-arrow" aria-hidden="true">&#8599;</span></a>
+                <span class="model-arch-tag">2B &middot; 4B &middot; 8B &middot; 32B Dense VLM</span>
               </div>
-              <div class="model-role">Fast direct-action &amp; reasoning GUI agents</div>
+              <div class="model-role">Instruct &amp; Think GUI agents &middot; 2B&nbsp;(&ge;&nbsp;1&nbsp;GB) &middot; 4B&nbsp;(&ge;&nbsp;2&nbsp;GB) &middot; 8B&nbsp;(&ge;&nbsp;4&nbsp;GB) &middot; 32B&nbsp;(&ge;&nbsp;8&nbsp;GB)</div>
             </div>
           </div>
           <div class="model-specs">
-            <span class="hw-pill sk">&ge; 4 GB VRAM</span>
+            <span class="hw-pill sk">&ge; 1&ndash;8 GB VRAM</span>
             <code class="model-cli-pill">skylet serve-openai</code>
           </div>
         </div>
@@ -1540,7 +1536,7 @@ python scripts/prepare_models.py --moe-dtype int4
 skylet serve --vram-limit-gb 8 --max-cores 12 --host-mem-limit-gb 64 --moe-dtype int4
 skylet demo aim-trainer --relay 127.0.0.1:9000
 
-# Optional: Dense VLM mode (&le; 4 GB VRAM) for GUI-Owl-1.5-8B-Instruct / GUI-Owl-1.5-8B-Think
+# Optional: GUI-Owl-1.5 series (2B / 4B / 8B / 32B Dense VLMs, &ge; 1&ndash;8 GB VRAM)
 python scripts/prepare_models.py --model-family gui-owl-8b-instruct
 skylet serve-openai --vram-limit-gb 4 --max-cores 12 --host-mem-limit-gb 64</code></pre>
       </div>
